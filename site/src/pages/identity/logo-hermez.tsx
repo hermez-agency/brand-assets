@@ -20,6 +20,7 @@ const files = [
   ["hermez-symbol-16.png", "Symbole PNG 16 px"],
   ["favicon.ico", "Favicon, 16 et 32 px"],
   ["og-hermez.png", "Image de partage 1200 × 630, logo centré sur fond clair"],
+  ["tokens.json", "Tokens de la charte (couleurs, polices, rayons) au format W3C Design Tokens, générés depuis styles.css"],
 ]
 
 const colors = [

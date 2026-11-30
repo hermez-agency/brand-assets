@@ -4,8 +4,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite --port 3000",
-    "build": "pnpm registry:build && vite build",
+    "build": "pnpm registry:build && pnpm tokens:build && vite build",
     "registry:build": "node scripts/build-registry.ts",
+    "tokens:build": "node scripts/build-tokens.ts",
     "brand:check": "node scripts/check-legacy-brand.ts",
     "visuals:build": "node scripts/build-visuals.ts",
     "illustrations": "node scripts/illustrations.ts",
