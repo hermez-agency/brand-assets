@@ -6,6 +6,7 @@
     "dev": "vite --port 3000",
     "build": "pnpm registry:build && vite build",
     "registry:build": "node scripts/build-registry.ts",
+    "brand:check": "node scripts/check-legacy-brand.ts",
     "visuals:build": "node scripts/build-visuals.ts",
     "illustrations": "node scripts/illustrations.ts",
     "preview": "vite preview",
