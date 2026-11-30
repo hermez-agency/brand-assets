@@ -132,6 +132,7 @@ function banner(p: Product, width: number, height: number, pad: number, markHeig
       const name = document.getElementById("name"), column = name.parentElement
       let size = parseFloat(getComputedStyle(name).fontSize)
       while (name.getBoundingClientRect().width > column.clientWidth && size > 40) name.style.fontSize = (size -= 2) + "px"
+      name.dataset.size = parseFloat(getComputedStyle(name).fontSize)
       document.title = "ready"
     })
   </script>`
@@ -192,6 +193,30 @@ function shoot(html: string, out: string, width: number, height: number, work: s
   ], { stdio: "ignore" })
 }
 
+/** Taille de police minimale du nom (px) par format : en dessous, le nom devient illisible et le build échoue. */
+const minNameSize = { banner: 60, card: 54, og: 56 } as const
+
+/** Taille finale du nom après réduction, relevée dans Chrome sans tête (DOM sérialisé). */
+function nameSize(html: string, work: string): number {
+  const file = join(work, "measure.html")
+  writeFileSync(file, `<!doctype html><meta charset="utf-8">${html}`)
+  const dom = execFileSync(chrome, [
+    "--headless", "--disable-gpu", "--no-sandbox", "--allow-file-access-from-files",
+    "--virtual-time-budget=4000", "--window-size=1536,672", "--dump-dom", pathToFileURL(file).href,
+  ], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] })
+  const size = Number(/id="name"[^>]*data-size="([\d.]+)"/.exec(dom)?.[1] ?? /data-size="([\d.]+)"[^>]*id="name"/.exec(dom)?.[1])
+  if (!Number.isFinite(size)) throw new Error("taille du nom introuvable dans la page")
+  return size
+}
+
+/** Fait échouer le build si le nom d'un visuel passe sous le seuil de son format. */
+function checkName(p: Product, format: keyof typeof minNameSize, html: string, work: string): void {
+  const size = nameSize(html, work)
+  if (size < minNameSize[format]) {
+    throw new Error(`${p.slug} (${format}) : le nom « ${p.name} » descend à ${size} px, sous le seuil de ${minNameSize[format]} px — nom trop long pour ce format`)
+  }
+}
+
 const work = mkdtempSync(join(tmpdir(), "visuals-"))
 try {
   for (const p of products) {
@@ -203,9 +228,15 @@ try {
     for (const size of [32, 180, 512]) {
       shoot(favicon(pathToFileURL(svg).href, size), join(dir, `favicon-${size}.png`), size, size, work)
     }
-    shoot(banner(p, 1536, 672, 112, 400), join(dir, "banner.png"), 1536, 672, work)
-    shoot(banner(p, 1280, 600, 100, 340), join(dir, "card.png"), 1280, 600, work)
-    shoot(banner(p, 1200, 630, 110, 300), join(dir, "og.png"), 1200, 630, work)
+    const visuals = [
+      { format: "banner", file: "banner.png", w: 1536, h: 672, html: banner(p, 1536, 672, 112, 400) },
+      { format: "card", file: "card.png", w: 1280, h: 600, html: banner(p, 1280, 600, 100, 340) },
+      { format: "og", file: "og.png", w: 1200, h: 630, html: banner(p, 1200, 630, 110, 300) },
+    ] as const
+    for (const v of visuals) {
+      checkName(p, v.format, v.html, work)
+      shoot(v.html, join(dir, v.file), v.w, v.h, work)
+    }
     console.log(`${p.slug}: icon, favicons, banner, card, og`)
   }
   const hermez = path(new URL("projects/hermez/", repo))

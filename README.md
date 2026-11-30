@@ -38,6 +38,7 @@ La DA est celle du portfolio de l'agence (<https://hermez.dev>), reprise de `sit
 - **Bannière** : 1536 × 672 — mascotte à gauche, nom du produit en Bricolage 800 (réduit jusqu'à tenir entier dans sa colonne, jamais coupé), sous-titre **en anglais**, signature « A Hermez product », halo en bas à droite
 - **Card** : `card.png`, 1280 × 600 (32:15, le cadre des cards du portfolio), même mise en page avec des marges plus larges pour qu'un recadrage ne morde pas le texte
 - **Image Open Graph** : `og.png`, 1200 × 630 (1,91:1, le ratio des aperçus de liens LinkedIn, X et Slack, qui ne la recadrent donc pas), même mise en page ; marges de 110 px, nom réduit jusqu'à tenir entier et signature « A Hermez product » dans la zone sûre centrale
+- **Taille minimale du nom** : `pnpm visuals:build` relève la taille finale du nom dans Chrome et échoue, en nommant le produit et le format, si elle passe sous 60 px (bannière), 54 px (card) ou 56 px (Open Graph) — soit environ 9 % de la hauteur du cadre. Les noms actuels restent au-dessus (le plus long, `react-resource-view`, tombe à 86, 70 et 62 px). Les seuils sont dans `minNameSize`, `site/scripts/build-visuals.ts`
 - **Génération** : `cd site && pnpm visuals:build` (Chrome sans tête), qui lit `site/scripts/build-visuals.ts`. Le nom est du vrai texte, pas une image générée : plus de nom faux ou tronqué
 
 ## Projets
