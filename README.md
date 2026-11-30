@@ -37,6 +37,7 @@ La DA est celle du portfolio de l'agence (<https://hermez.dev>), reprise de `sit
 - **Icône** : 1024 × 1024, carré à coins arrondis, fond blanc, bordure orange de 44 px, mascotte ou glyphe centré
 - **Bannière** : 1536 × 672 — mascotte à gauche, nom du produit en Bricolage 800 (réduit jusqu'à tenir entier dans sa colonne, jamais coupé), sous-titre **en anglais**, signature « A Hermez product », halo en bas à droite
 - **Card** : `card.png`, 1280 × 600 (32:15, le cadre des cards du portfolio), même mise en page avec des marges plus larges pour qu'un recadrage ne morde pas le texte
+- **Image Open Graph** : `og.png`, 1200 × 630 (1,91:1, le ratio des aperçus de liens LinkedIn, X et Slack, qui ne la recadrent donc pas), même mise en page ; marges de 110 px, nom réduit jusqu'à tenir entier et signature « A Hermez product » dans la zone sûre centrale
 - **Génération** : `cd site && pnpm visuals:build` (Chrome sans tête), qui lit `site/scripts/build-visuals.ts`. Le nom est du vrai texte, pas une image générée : plus de nom faux ou tronqué
 
 ## Projets

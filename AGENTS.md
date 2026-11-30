@@ -57,7 +57,7 @@ Chaque projet a son propre dossier sous `projects/`, nommé exactement comme le 
 ## Conventions
 
 - **DA** : celle du portfolio Hermez, décrite dans le README (fond clair `#fafaf9`, orange `#e8611a`, Bricolage Grotesque). L'ancien système (slate-900, glyphe Lucide, sky `#38bdf8`) ne reste que sur les projets pas encore refaits
-- **Icône** : 1024 × 1024, carré à coins arrondis, bordure orange ; **bannière** : 1536 × 672 ; **card** : `card.png`, 1280 × 600
+- **Icône** : 1024 × 1024, carré à coins arrondis, bordure orange ; **bannière** : 1536 × 672 ; **card** : `card.png`, 1280 × 600 ; **Open Graph** : `og.png`, 1200 × 630
 - **Une mascotte ou un logo validé ne se redessine pas** : on le recopie de son dépôt. Orange pour tous les produits, sauf Opoil (son bleu pétrole) et Hermez, exceptions décrites dans le README, ne pas les dupliquer ici
 
 ## Pièges connus

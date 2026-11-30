@@ -3,6 +3,7 @@
  * (1024 × 1024) et son `icon.svg` (aussi le favicon SVG), les favicons
  * `favicon-32.png`, `favicon-180.png` et `favicon-512.png`, `banner.png`
  * (1536 × 672) et `card.png` (1280 × 600, le 32:15 des cards du portfolio),
+ * `og.png` (1200 × 630, l'image Open Graph des aperçus de liens),
  * plus la planche `../previews/products.png`. Pour Hermez, les visuels de la
  * page LinkedIn dans `../projects/hermez/` : `linkedin-logo.png` (300 × 300) et
  * `linkedin-banner.png` (1128 × 191), plus `linkedin-profile-banner.png`
@@ -104,7 +105,7 @@ function favicon(svgUrl: string, size: number): string {
   return `<style>* { margin: 0 } html, body { background: transparent } img { display: block; width: ${size}px; height: ${size}px }</style><img src="${svgUrl}" alt="">`
 }
 
-/** Bannière et card : même mise en page, deux cadres. */
+/** Bannière, card et image Open Graph : même mise en page, trois cadres. */
 function banner(p: Product, width: number, height: number, pad: number, markHeight: number): string {
   const markWidth = Math.min(markHeight * p.mark.ratio, markHeight) * (p.glyph ? 0.8 : 1)
   return `<style>${css}
@@ -204,7 +205,8 @@ try {
     }
     shoot(banner(p, 1536, 672, 112, 400), join(dir, "banner.png"), 1536, 672, work)
     shoot(banner(p, 1280, 600, 100, 340), join(dir, "card.png"), 1280, 600, work)
-    console.log(`${p.slug}: icon, favicons, banner, card`)
+    shoot(banner(p, 1200, 630, 110, 300), join(dir, "og.png"), 1200, 630, work)
+    console.log(`${p.slug}: icon, favicons, banner, card, og`)
   }
   const hermez = path(new URL("projects/hermez/", repo))
   shoot(linkedinLogo(), join(hermez, "linkedin-logo.png"), 300, 300, work)
