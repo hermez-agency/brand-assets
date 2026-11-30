@@ -62,7 +62,7 @@ Chaque projet a son propre dossier sous `projects/`, nommé exactement comme le 
 
 ## Pièges connus
 
-- Les produits sont signés Hermez (« A Hermez product »), pas « Salvador Cardona » ni « l'agence Cardona » : ce nom ne s'affiche que dans les mentions légales. Le dépôt est dans l'organisation `hermez-agency` : les URL des bannières et du site pointent vers `hermez-agency/brand-assets` et `hermez.dev/brand-assets/`.
+- Les produits sont signés Hermez (« A Hermez product »), jamais du nom de l'éditeur ni de l'ancienne agence : ce nom ne s'affiche que dans les mentions légales. `pnpm brand:check` (dans `site/`, lancé par la CI) bloque son retour ailleurs, et celui des anciens logos (section « Logos obsolètes » du README). Le dépôt est dans l'organisation `hermez-agency` : les URL des bannières et du site pointent vers `hermez-agency/brand-assets` et `hermez.dev/brand-assets/`.
 
 - Un projet qui a déjà son propre logo (ex. Opoil) **ne doit pas être remplacé** : on garde son logo maison et sa couleur de marque.
 

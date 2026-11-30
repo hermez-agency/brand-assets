@@ -13,7 +13,6 @@ Un seul système visuel : celui du portfolio Hermez.
 - **Visuels** : `projects/hermez/icon.png` (1024 × 1024) et `banner.png` (1536 × 672) reprennent le logo du portfolio, orange sur fond clair `#fafaf9`, sous-titre en gris pierre
 - **LinkedIn** : `projects/hermez/linkedin-logo.png` (300 × 300, le symbole) et `linkedin-banner.png` (1128 × 191, le logo à droite, hors de la photo de la page) pour la page entreprise, et `linkedin-profile-banner.png` (1584 × 396, même gabarit) pour les profils personnels, générés par `pnpm visuals:build`
 - **Illustrations d'articles** : grammaire, palettes par marque, outil de rasterisation et galerie sur la page « Illustrations d'articles » du site ; skill pour Claude dans `skills/illustrations-article/SKILL.md`
-- **Logos obsolètes** : le « C » de l'agence Cardona et le H à trois plumes d'aile sur fond bleu nuit (ancien `projects/hermez/icon.png`, supprimé) ne sont plus le logo actuel ; ne plus les reprendre
 - **Signature** : en pied de page de chaque produit, en texte et en anglais :
 
   ```
@@ -22,6 +21,17 @@ Un seul système visuel : celui du portfolio Hermez.
 
   Le nom de l'éditeur (nom, raison sociale, SIRET) reste dans les mentions légales,
   qui sont obligatoires ; il n'apparaît pas ailleurs dans l'interface.
+
+### Logos obsolètes
+
+Le « C » de l'ancienne agence et le H à trois plumes d'aile sur fond bleu nuit
+(ancien `projects/hermez/icon.png`, supprimé) ne sont plus le logo actuel : ne plus les reprendre.
+Le nom de l'éditeur ne s'écrit que dans les mentions légales.
+
+La CI y veille (`.github/workflows/brand-guard.yml`) : `cd site && pnpm brand:check` échoue
+si le nom de l'éditeur apparaît hors des mentions légales (chemin, texte, SVG, métadonnées
+d'image) ou si un fichier a l'empreinte d'un ancien visuel. Les motifs, les empreintes et
+les chemins permis sont dans `site/scripts/check-legacy-brand.ts`.
 
 ## Charte
 
