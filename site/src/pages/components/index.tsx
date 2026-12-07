@@ -20,6 +20,7 @@ import {
   MessageSquare,
   ShieldAlert,
   Star,
+  Signature,
 } from "lucide-react"
 import { Area, AreaChart, Bar, BarChart, CartesianGrid, Line, LineChart, XAxis } from "recharts"
 import { toast } from "sonner"
@@ -32,6 +33,7 @@ import { ChartContainer, ChartLegend, ChartLegendContent, ChartTooltip, ChartToo
 import { Checkbox } from "@/ui/checkbox"
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/ui/dialog"
 import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel, FieldLegend, FieldSet } from "@/ui/field"
+import { HermezFooter } from "@/ui/hermez-footer"
 import { Input } from "@/ui/input"
 import { Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemMedia, ItemSeparator, ItemTitle } from "@/ui/item"
 import { Label } from "@/ui/label"
@@ -112,6 +114,24 @@ const pages: ComponentPage[] = [
       { label: "Désactivé", node: <Button disabled>Indisponible</Button> },
     ],
     usage: `<Button variant="secondary" size="sm">Enregistrer</Button>`,
+  },
+  {
+    id: "hermez-footer",
+    name: "Pied de page Hermez",
+    icon: Signature,
+    file: "hermez-footer",
+    intro: "La signature obligatoire en pied de chaque produit : « A Hermez product » en anglais, lien vers hermez.dev, et l'emplacement des mentions légales.",
+    demos: [
+      {
+        label: "Avec le lien des mentions légales",
+        node: <HermezFooter legal={<a href="#mentions-legales">Mentions légales</a>} className="rounded-md border" />,
+      },
+      {
+        label: "Sans mentions légales",
+        node: <HermezFooter className="rounded-md border" />,
+      },
+    ],
+    usage: `<HermezFooter legal={<a href="/mentions-legales">Mentions légales</a>} />`,
   },
   {
     id: "badge",

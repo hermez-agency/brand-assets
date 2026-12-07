@@ -55,6 +55,22 @@
       ]
     },
     {
+      "name": "hermez-footer",
+      "type": "registry:ui",
+      "title": "Pied de page Hermez",
+      "description": "La signature « A Hermez product » en pied de page, avec le lien vers hermez.dev et l'emplacement des mentions légales.",
+      "registryDependencies": [
+        "hermez",
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "src/ui/hermez-footer.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "cn",
       "type": "registry:ui",
       "title": "cn",
