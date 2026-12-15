@@ -51,9 +51,6 @@ const css = `
   body { font-family: "Schibsted Grotesk", system-ui, sans-serif; color: #1c1917; }
 `
 
-const hex = (color: string, alpha: number) =>
-  `${color}${Math.round(alpha * 255).toString(16).padStart(2, "0")}`
-
 /** Taille de la mascotte ou du glyphe dans la tuile 1024 × 1024. */
 function iconBox(p: Product): { w: number; h: number } {
   if (p.mark.ratio < 1) return { h: 760, w: 760 * p.mark.ratio }
@@ -86,7 +83,7 @@ function banner(p: Product, width: number, height: number, pad: number, markHeig
   const markWidth = Math.min(markHeight * p.mark.ratio, markHeight) * (p.glyph ? 0.8 : 1)
   return `<style>${css}
     .frame { width: ${width}px; height: ${height}px; padding: ${pad}px; display: flex; align-items: center; gap: ${Math.round(pad * 0.75)}px; overflow: hidden;
-      background: radial-gradient(60% 90% at 100% 100%, ${hex(p.color, 0.18)}, transparent 70%), #fafaf9; }
+      background: #fafaf9; }
     .mark { flex: none; width: ${markHeight}px; display: grid; place-items: center; }
     .mark img { display: block; width: ${markWidth}px; height: auto; }
     .text { flex: 1; min-width: 0; }
@@ -122,13 +119,13 @@ function linkedinLogo(): string {
   </style><div class="frame"><img src="${symbol}" alt=""></div>`
 }
 
-/** Gabarit des bannières LinkedIn : le logo à droite, sur un fond clair à lueur orange en bas à droite. */
+/** Gabarit des bannières LinkedIn : le logo à droite, sur un fond clair plat. */
 interface LinkedinFormat { width: number; height: number; pad: number; logo: number; gap: number; tagline: number }
 
 function linkedinTemplate(f: LinkedinFormat): string {
   return `<style>${css}
     .frame { width: ${f.width}px; height: ${f.height}px; padding: 0 ${f.pad}px; display: flex; flex-direction: column; align-items: flex-end; justify-content: center; gap: ${f.gap}px;
-      background: radial-gradient(60% 90% at 100% 100%, ${hex(orange, 0.18)}, transparent 70%), #fafaf9; }
+      background: #fafaf9; }
     .frame img { display: block; height: ${f.logo}px; }
     .tagline { font-size: ${f.tagline}px; font-weight: 500; color: #57534e; }
   </style><div class="frame"><img src="${logo}" alt=""><p class="tagline">Digital agency</p></div>`

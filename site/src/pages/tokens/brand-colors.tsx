@@ -3,7 +3,7 @@ import { productIcon } from "@/identity/product-icons"
 import { legacyColor, legacyProjects, orange, products } from "@/identity/products"
 import { definePage, Section } from "@/lib/doc"
 
-/** La couleur commune des produits, celle de leur bordure, de leur glyphe et de leur halo. */
+/** La couleur commune des produits, celle de leur bordure et de leur glyphe. */
 export const productColor = { label: "Orange Hermez", hex: orange }
 
 /** Les produits qui avaient déjà leur marque : ils gardent leur logo et leur couleur. */
@@ -16,7 +16,7 @@ export default definePage({
   name: "Couleur produits",
   icon: Swords,
   intro:
-    "Tous les produits partagent la même couleur, qui colore leur bordure, leur glyphe et leur halo, sur le même fond. C'est ce qui fait la famille.",
+    "Tous les produits partagent la même couleur, qui colore leur bordure et leur glyphe, sur le même fond. C'est ce qui fait la famille.",
   view: () => (
     <>
       <Section title="La couleur commune">
