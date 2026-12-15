@@ -7,6 +7,8 @@ import { fileURLToPath } from "node:url"
 export default defineConfig({
   base: process.env.SITE_BASE ?? "/",
   plugins: [react(), tailwindcss()],
+  // Les pages montrent les icônes de `../projects`, hors de la racine du site.
+  server: { fs: { allow: [".."] } },
   resolve: {
     alias: { "@": fileURLToPath(new URL("./src", import.meta.url)) },
     dedupe: ["react", "react-dom"],

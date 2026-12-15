@@ -8,7 +8,7 @@ import logoHermez from "./identity/logo-hermez"
 import landingResource from "./examples/landing"
 import overviewResource from "./overview"
 import registryResource from "./registry"
-import { adminResource, listsResource, productsResource } from "./resource-view"
+import { adminResource, demoResources, listsResource } from "./resource-view"
 import brandColors from "./tokens/brand-colors"
 import colors from "./tokens/colors"
 import motion from "./tokens/motion"
@@ -38,7 +38,7 @@ export const pages = [
 ]
 
 /** Les ressources que le site sait afficher : les pages, plus celles que les démos montrent. */
-export const resources = [...pages, productsResource]
+export const resources = [...pages, ...demoResources]
 
 export const menu: ScopeMenuEntry[] = [
   overviewResource,

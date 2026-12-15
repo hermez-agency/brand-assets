@@ -7,7 +7,7 @@
       "name": "hermez",
       "type": "registry:style",
       "title": "Hermez",
-      "description": "Le style Hermez : thème, polices (Bricolage Grotesque, Outfit) et règles de base (corps, titres). À installer en premier.",
+      "description": "Le style Hermez : thème, polices (Schibsted Grotesk, Outfit) et règles de base (corps, titres). À installer en premier.",
       "registryDependencies": [
         "hermez-theme",
         "cn"

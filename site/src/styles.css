@@ -2,8 +2,8 @@
 @source "../node_modules/react-resource-view/dist";
 
 /* Le site est clair par défaut : la variante `dark:` des composants ne dépend
-   que d'une classe `.dark`, pas du réglage du système. Seule la page « Chat IA »
-   la pose, pour montrer le thème sombre. */
+   que d'une classe `.dark`, pas du réglage du système. Le bouton de la barre du
+   haut la pose (`src/lib/theme.tsx`). */
 @custom-variant dark (&:is(.dark *));
 
 /*
@@ -22,14 +22,14 @@
 /*
  * Le thème du site : celui du portfolio de l'agence. Des gris « stone »
  * chauds, l'orange de la marque (#e46212, en 600 sous un texte blanc pour le
- * contraste), Bricolage Grotesque en semi-gras pour les titres et la police du
- * système pour le texte. Clair seulement, comme le portfolio.
+ * contraste), Schibsted Grotesk en semi-gras pour les titres et la police du
+ * système pour le texte. Clair par défaut, comme le portfolio.
  */
 :root {
   color-scheme: light;
 
   /* Typographie */
-  --typeface-heading: 'Bricolage Grotesque Variable', ui-sans-serif, system-ui, sans-serif;
+  --typeface-heading: 'Schibsted Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
   --typeface-body: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   --typeface-mono: ui-monospace, Menlo, Consolas, monospace;
   --heading-weight: 600;
@@ -85,7 +85,8 @@
 /*
  * Le thème sombre, celui du portfolio : fond #141414, texte en pierre claire,
  * orange éclairci (#f2803f) qui porte un texte sombre. Il s'active avec la
- * classe `.dark` sur `<html>` ; ni le site ni le portfolio ne le suivent seuls.
+ * classe `.dark` sur `<html>`, que le bouton de thème du site pose ; elle ne suit
+ * pas le réglage du système.
  */
 .dark {
   color-scheme: dark;
@@ -207,11 +208,24 @@
 }
 
 /*
- * Hors de toute couche, cette règle prime sur les utilitaires : tous les titres
- * prennent la police, la graisse et l'approche du thème, quelle que soit la page.
+ * Hors de toute couche, ces règles priment sur les utilitaires : tous les titres
+ * prennent la police et la graisse du thème, quelle que soit la page.
  */
 :where(h1, h2, h3, h4, h5, h6) {
   font-family: var(--typeface-heading);
   font-weight: var(--heading-weight);
+}
+
+/* L'approche serrée ne vaut que pour les grands titres : un petit titre resserré
+   se lit moins bien. */
+:where(h1) {
   letter-spacing: var(--heading-tracking);
+}
+
+:where(h2) {
+  letter-spacing: calc(var(--heading-tracking) / 2);
+}
+
+:where(h3, h4, h5, h6) {
+  letter-spacing: 0;
 }

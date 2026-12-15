@@ -11,9 +11,12 @@ import {
 import { Github } from "lucide-react"
 import { menu, overviewResource, resources } from "./pages"
 import { seedDemoData } from "./pages/resource-view"
+import { applyFrench } from "./lib/fr"
+import { applyStoredTheme, ThemeToggle } from "./lib/theme"
 import { Logo } from "./logo"
 import "./fonts"
 import "./styles.css"
+import "./site.css"
 
 /**
  * Le site du design system, construit avec le gabarit d'administration de
@@ -30,6 +33,8 @@ configurePorts({
   appUrl: window.location.origin,
 })
 
+applyStoredTheme()
+applyFrench()
 seedDemoData()
 
 const scope: ScopeInterface = {
@@ -39,6 +44,7 @@ const scope: ScopeInterface = {
   menu,
   decoratorComponent: createAdminLayout({
     logo: <Logo />,
+    topBarEnd: <ThemeToggle />,
     commandPalette: { searchable: true },
     footerMenu: [
       {
@@ -50,7 +56,7 @@ const scope: ScopeInterface = {
   }),
   defaultViewResourceContextParams: {
     resourceId: overviewResource["@id"] as string,
-    resourceAction: ActionList.read,
+    resourceAction: ActionList.list,
   },
 }
 
@@ -61,7 +67,7 @@ createRoot(document.getElementById("root")!).render(
     <ResourceViewProvider
       viewResourceContextParams={{
         resourceId: overviewResource["@id"] as string,
-        resourceAction: ActionList.read,
+        resourceAction: ActionList.list,
         ...params,
         scope: SCOPE,
       }}

@@ -30,31 +30,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "nod
 import { tmpdir } from "node:os"
 import { join } from "node:path"
 import { fileURLToPath, pathToFileURL } from "node:url"
-
-interface Product {
-  /** Nom du dossier : celui du dépôt GitHub. */
-  slug: string
-  name: string
-  /** Sous-titre en anglais. */
-  tagline: string
-  /** Fichier de `scripts/visuals/` et ses proportions (largeur / hauteur). */
-  mark: { file: string; ratio: number }
-  /** Glyphe en trait du symbole Hermez, plus petit qu'une mascotte à l'œil. */
-  glyph?: true
-  /** Orange Hermez, sauf un logo maison qui garde sa couleur de marque. */
-  color: string
-}
-
-const orange = "#e8611a"
-
-const products: Product[] = [
-  { slug: "ponos", name: "Ponos", tagline: "Write the ticket. It comes back done.", mark: { file: "ponos.svg", ratio: 1 }, color: orange },
-  { slug: "leadz-ninja", name: "Leadz", tagline: "Find the leads the others don't see.", mark: { file: "leadzy.svg", ratio: 240 / 270 }, color: orange },
-  { slug: "react-resource-view", name: "react-resource-view", tagline: "The back office of your REST API, generated from a declaration", mark: { file: "react-resource-view.svg", ratio: 1 }, glyph: true, color: orange },
-  { slug: "react-data-form", name: "react-data-form", tagline: "Data-driven React forms", mark: { file: "react-data-form.svg", ratio: 1 }, glyph: true, color: orange },
-  { slug: "whisper-desk", name: "Whisper Desk", tagline: "Offline voice dictation for Linux, WSL and macOS", mark: { file: "whisper-desk.svg", ratio: 1 }, glyph: true, color: orange },
-  { slug: "opoil", name: "Opoil", tagline: "Find and book animal care professionals", mark: { file: "opoil.svg", ratio: 341.7 / 328.6 }, color: "#38869c" },
-]
+import { orange, products, type Product } from "../src/identity/products.ts"
 
 const root = new URL("../", import.meta.url)
 const repo = new URL("../../", import.meta.url)
@@ -63,16 +39,16 @@ const chrome = process.env.CHROME ?? "google-chrome"
 
 const font = (file: string) =>
   pathToFileURL(path(new URL(`node_modules/${file}`, root))).href
-const bricolage = font("@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2")
+const heading = font("@fontsource-variable/schibsted-grotesk/files/schibsted-grotesk-latin-wght-normal.woff2")
 const symbol = pathToFileURL(path(new URL("public/hermez/hermez-symbol.svg", root))).href
 const logo = pathToFileURL(path(new URL("public/hermez/hermez-logo.svg", root))).href
 const markUrl = (file: string) => pathToFileURL(path(new URL(`scripts/visuals/${file}`, root))).href
 
 const css = `
-  @font-face { font-family: "Bricolage"; src: url("${bricolage}"); font-weight: 200 800; }
+  @font-face { font-family: "Schibsted Grotesk"; src: url("${heading}"); font-weight: 400 900; }
   * { box-sizing: border-box; margin: 0; }
   html, body { background: transparent; }
-  body { font-family: "Bricolage", system-ui, sans-serif; color: #1c1917; }
+  body { font-family: "Schibsted Grotesk", system-ui, sans-serif; color: #1c1917; }
 `
 
 const hex = (color: string, alpha: number) =>
