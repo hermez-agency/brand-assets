@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from "react"
-import { MessagesSquare, Moon, Sun } from "lucide-react"
-import { Button } from "@/ui/button"
+import { MessagesSquare } from "lucide-react"
 import { AgentProgress } from "@/ui/chat-progress"
 import { ChatComposer } from "@/ui/chat-composer"
 import { ChatConversation } from "@/ui/chat-conversation"
@@ -110,15 +109,6 @@ const conversation: ChatMessageData[] = [
 
 const reply = "Bien noté. Je continue avec **leadz-api**, puis je te dis dès que c'est en ligne."
 
-/** Le thème sombre est une classe sur `<html>` : le bouton la pose le temps de la page. */
-function useDarkMode() {
-  const [dark, setDark] = useState(false)
-  useEffect(() => {
-    document.documentElement.classList.toggle("dark", dark)
-    return () => document.documentElement.classList.remove("dark")
-  }, [dark])
-  return [dark, setDark] as const
-}
 
 function LiveDemo() {
   const [messages, setMessages] = useState(conversation)
@@ -363,18 +353,12 @@ export default definePage({
   icon: MessagesSquare,
   intro: "Le kit de chat des produits Hermez : conversation, messages, parts TanStack AI, sélecteur de modèle, historique et progression d'agent. Présentationnel, sans back-end.",
   view: () => {
-    const [dark, setDark] = useDarkMode()
-
     return (
       <>
         <Section
           title="Conversation"
-          intro="Une conversation fictive, entièrement jouable : envoyez un message (Entrée), arrêtez la réponse, validez ou refusez le déploiement, changez de modèle."
+          intro="Une conversation fictive, entièrement jouable, à voir aussi en thème sombre avec le bouton de la barre du haut : envoyez un message (Entrée), arrêtez la réponse, validez ou refusez le déploiement, changez de modèle."
         >
-          <Button variant="outline" size="sm" aria-pressed={dark} onClick={() => setDark(!dark)}>
-            {dark ? <Sun /> : <Moon />}
-            {dark ? "Thème clair" : "Thème sombre"}
-          </Button>
           <LiveDemo />
         </Section>
         <Section title="Chaque état" intro="Un exemple de chaque part et de chaque état, y compris l'erreur et la validation en attente.">

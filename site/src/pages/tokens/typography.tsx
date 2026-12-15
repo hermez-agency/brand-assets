@@ -40,7 +40,7 @@ export default definePage({
   name: "Typographie",
   icon: Type,
   intro:
-    "Bricolage Grotesque, très grasse, pour les titres ; la police du système pour le texte. Une échelle courte, trois graisses.",
+    "Schibsted Grotesk, une grotesque de presse en semi-gras, pour les titres ; la police du système pour le texte. Une échelle courte, trois graisses.",
   view: () => (
     <>
       <Section
@@ -67,10 +67,10 @@ export default definePage({
         </Example>
       </Section>
 
-      <Section title="Titres" intro="Tous les titres prennent cette graisse et cette approche, quelle que soit la page.">
+      <Section title="Titres" intro="Tous les titres prennent cette graisse. L'approche serrée ne vaut que pour les h1, de moitié pour les h2, et s'annule en dessous.">
         <div className="grid gap-3 sm:grid-cols-2">
           <HeadingSetting token="--heading-weight" label="Graisse des titres" />
-          <HeadingSetting token="--heading-tracking" label="Approche des titres" />
+          <HeadingSetting token="--heading-tracking" label="Approche des h1" />
         </div>
       </Section>
 

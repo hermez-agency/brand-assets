@@ -23,9 +23,11 @@ Il n'y a ni test ni lint.
 
 - Les tokens vivent dans `site/src/styles.css`, seule source. Les pages de tokens relisent les variables dans le navigateur (`useCssVar`), elles ne les recopient pas.
 - Les composants shadcn sont dans `site/src/ui` (copie de ceux de Resource View).
-- Un seul thème, celui du portfolio de l'agence (`hermez.dev`) : gris « stone », orange `#e46212` (en `#bf4a02` sous un texte blanc), Bricolage Grotesque pour les titres (Fontsource, `src/fonts.ts`), police du système pour le texte. Clair par défaut : `dark:` ne dépend que d'une classe `.dark` (jeu de tokens sombres dans `styles.css`), que seule la page « Chat IA » pose, le temps de la page.
-- Les titres (`h1`–`h6`) prennent la police, la graisse et l'approche du thème par une règle hors couche dans `styles.css` : elle prime sur les utilitaires `font-semibold` ou `tracking-tight` posés dans les pages.
+- Un seul thème, celui du portfolio de l'agence (`hermez.dev`) : gris « stone », orange `#e46212` (en `#bf4a02` sous un texte blanc), Schibsted Grotesk pour les titres (Fontsource, `src/fonts.ts` ; Bricolage Grotesque est abandonnée, ne pas y revenir), police du système pour le texte. Clair par défaut : `dark:` ne dépend que d'une classe `.dark` (jeu de tokens sombres dans `styles.css`), que pose le bouton clair/sombre de la barre du haut (`src/lib/theme.tsx`, choix gardé dans le navigateur, sans suivre le réglage du système).
+- Les titres (`h1`–`h6`) prennent la police et la graisse du thème par des règles hors couche dans `styles.css`, qui priment sur les utilitaires `font-semibold` ou `tracking-tight` posés dans les pages. L'approche serrée ne vaut que pour les `h1`, de moitié pour les `h2`, nulle en dessous.
+- `site/src/site.css` porte les retouches propres au site, hors registry : le menu du gabarit (page active en surface pierre avec un filet orange, jamais en pilule pleine ; icônes au premier niveau seulement) et les repères de coupe (`CropMarks` dans `src/lib/doc.tsx`), signature réservée aux planches de la vue d'ensemble.
 - Chaque page est une ressource Resource View (`definePage` dans `src/lib/doc.tsx`) ; le menu est dans `src/pages/index.ts`. Une page par famille de tokens (`src/pages/tokens`) et par composant (`src/pages/components/index.tsx`) : ajouter un token ou un composant, c'est ajouter sa page.
+- La page « Listes et formulaires » (`src/pages/resource-view.tsx`) montre trois cas d'usage, chacun avec sa carte (`components.row` de `layout.cards`) : les produits de l'agence (lus dans `products.ts`), des tickets et des entreprises fictifs. Les états s'enregistrent en français, libellé et valeur confondus. `src/lib/fr.ts` traduit les libellés de Resource View que le site montre, pas tout le paquet.
 - Routage en mode `query` (`?view=…`) : GitHub Pages n'a pas de serveur pour les chemins profonds.
 - Kit de chat IA : `src/ui/chat-*.tsx`, présentationnel, aux types de messages TanStack AI (`chat-types.ts`), sans dépendance au paquet ; page de démo `src/pages/components/chat.tsx` (données fictives, tous les états) ; un item `registry.json` par fichier, plus `chat` qui les regroupe.
 - Registry shadcn : `registry.json` déclare les items, `scripts/build-registry.ts` les construit. Les tokens (`registry:theme`) et les règles de base (`registry:style`) sont relus dans `styles.css` et `fonts.ts`, jamais recopiés dans `registry.json`. Un composant ajouté à `src/ui` s'ajoute aussi à `registry.json`.
@@ -37,7 +39,7 @@ Base commune aux blogs Hermez (portfolio, Ponos, React Resource View, Leadz) : S
 
 ## Génération des visuels
 
-Les visuels des produits refaits (Ponos, Leadz, react-resource-view, react-data-form, Whisper Desk, Opoil) sont dessinés en HTML et photographiés par Chrome sans tête : `cd site && pnpm visuals:build` (`site/scripts/build-visuals.ts`, mascottes et glyphes dans `site/scripts/visuals/`). Ajouter un produit, c'est ajouter une ligne à `products` et son SVG. Ponos fait exception : son icône est le logo A « Écran » (`logoPonos()`), sa mascotte à plat (`ponos.svg`) n'est pas dans les visuels. Les autres projets gardent leurs anciennes images, générées à la main avec `google/gemini-2.5-flash-image` via OpenRouter, en attendant leur ticket.
+Les visuels des produits refaits (Ponos, Leadz, react-resource-view, react-data-form, Whisper Desk, Opoil) sont dessinés en HTML et photographiés par Chrome sans tête : `cd site && pnpm visuals:build` (`site/scripts/build-visuals.ts`, mascottes et glyphes dans `site/scripts/visuals/`). Ajouter un produit, c'est ajouter une ligne à `products` (`site/src/identity/products.ts`, seule source, que les pages du site relisent aussi) et son SVG. Ponos fait exception : son icône est le logo A « Écran » (`logoPonos()`), sa mascotte à plat (`ponos.svg`) n'est pas dans les visuels. Les autres projets gardent leurs anciennes images, générées à la main avec `google/gemini-2.5-flash-image` via OpenRouter, en attendant leur ticket.
 
 ## Arborescence
 
@@ -56,7 +58,7 @@ Chaque projet a son propre dossier sous `projects/`, nommé exactement comme le 
 
 ## Conventions
 
-- **DA** : celle du portfolio Hermez, décrite dans le README (fond clair `#fafaf9`, orange `#e8611a`, Bricolage Grotesque). L'ancien système (slate-900, glyphe Lucide, sky `#38bdf8`) ne reste que sur les projets pas encore refaits
+- **DA** : celle du portfolio Hermez, décrite dans le README (fond clair `#fafaf9`, orange `#e8611a`, Schibsted Grotesk). L'ancien système (slate-900, glyphe Lucide, sky `#38bdf8`) ne reste que sur les projets pas encore refaits
 - **Icône** : 1024 × 1024, carré à coins arrondis, bordure orange ; **bannière** : 1536 × 672 ; **card** : `card.png`, 1280 × 600 ; **Open Graph** : `og.png`, 1200 × 630
 - **Une mascotte ou un logo validé ne se redessine pas** : on le recopie de son dépôt. Orange pour tous les produits, sauf Opoil (son bleu pétrole) et Hermez, exceptions décrites dans le README, ne pas les dupliquer ici
 

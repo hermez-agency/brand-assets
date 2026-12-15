@@ -1,5 +1,6 @@
 import { useEffect, useState, type ReactNode } from "react"
 import { createViewResource, type IconType } from "react-resource-view"
+import { useDarkMode } from "./theme"
 
 /** Le titre d'une page : un h1 et son chapeau. */
 export function PageHeader({ title, intro }: { title: string; intro: ReactNode }) {
@@ -38,6 +39,20 @@ export function CodeBlock({ children }: { children: string }) {
   )
 }
 
+/**
+ * Les repères de coupe d'une épreuve : la signature du site, réservée aux
+ * planches. Le parent doit être en `relative`.
+ */
+export function CropMarks() {
+  return (
+    <>
+      {(["tl", "tr", "bl", "br"] as const).map((corner) => (
+        <span key={corner} aria-hidden className="crop-mark" data-corner={corner} />
+      ))}
+    </>
+  )
+}
+
 /** Cadre un exemple vivant, pour qu'il se lise comme quelque chose qui tourne. */
 export function Example({
   label,
@@ -64,10 +79,12 @@ export function Example({
  */
 export function useCssVar(name: string): string {
   const [value, setValue] = useState("")
+  const [dark] = useDarkMode()
 
+  // Relue à chaque changement de thème : la valeur affichée suit la classe `.dark`.
   useEffect(() => {
     setValue(getComputedStyle(document.documentElement).getPropertyValue(name).trim())
-  }, [name])
+  }, [name, dark])
 
   return value
 }

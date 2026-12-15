@@ -1,0 +1,96 @@
+/*
+ * Les retouches propres à ce site, hors du design system : elles ne partent
+ * pas dans le registry. Hors de toute couche, elles priment sur les utilitaires
+ * que le gabarit d'administration de Resource View pose sur son menu.
+ */
+
+/* Le menu reste neutre : la page active est une surface pierre marquée d'un
+   filet orange, pas une pilule pleine. L'orange ne sert qu'à ce filet. */
+[data-slot="sidebar-menu-button"],
+[data-slot="sidebar-menu-item"] > [data-slot="collapsible-trigger"],
+[data-slot="sidebar-menu-sub-button"] {
+  position: relative;
+  border-radius: var(--radius-md);
+  color: var(--muted-foreground);
+}
+
+[data-slot="sidebar-menu-button"]:hover,
+[data-slot="sidebar-menu-item"] > [data-slot="collapsible-trigger"]:hover,
+[data-slot="sidebar-menu-sub-button"]:hover {
+  background: var(--muted);
+  color: var(--foreground);
+}
+
+[data-slot="sidebar-menu-button"][data-active],
+[data-slot="sidebar-menu-sub-button"][data-active],
+[data-slot="sidebar-menu-button"][data-active]:hover,
+[data-slot="sidebar-menu-sub-button"][data-active]:hover {
+  background: color-mix(in oklab, var(--foreground) 7%, transparent);
+  color: var(--foreground);
+  font-weight: 500;
+}
+
+[data-slot="sidebar-menu-button"][data-active]::before,
+[data-slot="sidebar-menu-sub-button"][data-active]::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  left: 0;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--hermez-orange);
+}
+
+/* Un groupe dont une page est ouverte ne change pas de couleur. */
+[data-slot="sidebar-menu-item"] > [data-slot="collapsible-trigger"] {
+  color: var(--foreground);
+  font-weight: 500;
+}
+
+/* Les icônes ne marquent que le premier niveau, en trait fin. */
+[data-slot="sidebar-menu-sub-button"] > svg {
+  display: none;
+}
+
+[data-slot="sidebar-menu-button"] svg,
+[data-slot="sidebar-menu-item"] > [data-slot="collapsible-trigger"] svg {
+  stroke-width: 1.5;
+}
+
+/*
+ * Les repères de coupe, la signature du site : quatre coins d'épreuve autour
+ * d'une planche. `CropMarks` (src/lib/doc.tsx) pose les quatre éléments.
+ */
+.crop-mark {
+  --crop-line: linear-gradient(currentColor, currentColor);
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  color: color-mix(in oklab, var(--foreground) 35%, transparent);
+  pointer-events: none;
+}
+
+.crop-mark[data-corner="tl"] {
+  top: -16px;
+  left: -16px;
+  background: var(--crop-line) 0 100% / 10px 1px no-repeat, var(--crop-line) 100% 0 / 1px 10px no-repeat;
+}
+
+.crop-mark[data-corner="tr"] {
+  top: -16px;
+  right: -16px;
+  background: var(--crop-line) 100% 100% / 10px 1px no-repeat, var(--crop-line) 0 0 / 1px 10px no-repeat;
+}
+
+.crop-mark[data-corner="bl"] {
+  bottom: -16px;
+  left: -16px;
+  background: var(--crop-line) 0 0 / 10px 1px no-repeat, var(--crop-line) 100% 100% / 1px 10px no-repeat;
+}
+
+.crop-mark[data-corner="br"] {
+  right: -16px;
+  bottom: -16px;
+  background: var(--crop-line) 100% 0 / 10px 1px no-repeat, var(--crop-line) 0 100% / 1px 10px no-repeat;
+}
