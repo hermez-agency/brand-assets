@@ -31,7 +31,7 @@ export default definePage({
   name: "Rayons",
   icon: SquareDashed,
   intro:
-    "Un rayon de base, quatre dérivés. Les boutons et les badges, eux, sont des pilules : c'est la signature du système.",
+    "Un rayon de base, quatre dérivés. Les boutons prennent un rayon par taille, les badges celui des petites surfaces : pas de pilule.",
   view: () => (
     <>
       <Section title="Rayons" intro="Tout dérive de --radius : changer une valeur change l'ensemble.">
@@ -42,11 +42,13 @@ export default definePage({
         </ul>
       </Section>
 
-      <Section title="Pilule" intro="Boutons, badges, onglets : rounded-4xl.">
-        <div className="flex items-center gap-3 rounded-xl border border-border bg-card p-4">
-          <span className="h-9 w-32 rounded-4xl bg-primary" />
-          <span className="h-6 w-20 rounded-4xl bg-secondary" />
-          <span className="font-mono text-xs text-muted-foreground">rounded-4xl</span>
+      <Section title="Boutons" intro="Un rayon par taille, dérivé de --radius : 6 px pour xs et sm, 8 px pour default et lg.">
+        <div className="flex flex-wrap items-center gap-3 rounded-xl border border-border bg-card p-4">
+          <span className="h-6 w-16 rounded-[calc(var(--radius)*0.5)] bg-secondary" />
+          <span className="h-8 w-20 rounded-[calc(var(--radius)*0.5)] bg-secondary" />
+          <span className="h-9 w-24 rounded-[calc(var(--radius)*0.667)] bg-primary" />
+          <span className="h-10 w-28 rounded-[calc(var(--radius)*0.667)] bg-primary" />
+          <span className="font-mono text-xs text-muted-foreground">calc(var(--radius) * 0.5 | 0.667)</span>
         </div>
       </Section>
     </>
