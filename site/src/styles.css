@@ -62,9 +62,12 @@
   --accent-foreground: #1c1917;
   --destructive: #dc2626;
   --destructive-foreground: #ffffff;
-  --success: #15803d;
-  --info: #2563eb;
-  --glory: #7c3aed;
+  --success: #4a7049;
+  --success-foreground: #ffffff;
+  --info: #3f5d7a;
+  --info-foreground: #ffffff;
+  --glory: #775068;
+  --glory-foreground: #ffffff;
   --warning: #b45309;
   --border: #e7e5e4;
   --input: #d6d3d1;
@@ -72,10 +75,10 @@
 
   /* Palette de données */
   --chart-1: #e46212;
-  --chart-2: #0f766e;
-  --chart-3: #ca8a04;
-  --chart-4: #7c3aed;
-  --chart-5: #2563eb;
+  --chart-2: #44403c;
+  --chart-3: #b08a2e;
+  --chart-4: #78716c;
+  --chart-5: #8a4b2c;
 
   /* Ombres : couleur et intensité */
   --shadow-color: 28 25 23;
@@ -106,19 +109,22 @@
   --accent: #2b1c12;
   --accent-foreground: #fafaf9;
   --destructive: #f87171;
-  --success: #4ade80;
-  --info: #60a5fa;
-  --glory: #a78bfa;
+  --success: #7fa876;
+  --success-foreground: #141414;
+  --info: #7d9fbd;
+  --info-foreground: #141414;
+  --glory: #b595ad;
+  --glory-foreground: #141414;
   --warning: #fbbf24;
   --border: #292524;
   --input: #44403c;
   --ring: #f2803f;
 
   --chart-1: #f2803f;
-  --chart-2: #2dd4bf;
-  --chart-3: #facc15;
-  --chart-4: #a78bfa;
-  --chart-5: #60a5fa;
+  --chart-2: #e7e5e4;
+  --chart-3: #d9b862;
+  --chart-4: #8a817c;
+  --chart-5: #b5714d;
 
   --shadow-color: 0 0 0;
   --shadow-strength: 0.4;
@@ -142,8 +148,11 @@
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
   --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
   --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
   --color-glory: var(--glory);
+  --color-glory-foreground: var(--glory-foreground);
   --color-warning: var(--warning);
   --color-border: var(--border);
   --color-input: var(--input);
