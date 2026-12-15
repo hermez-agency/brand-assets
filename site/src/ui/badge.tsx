@@ -18,9 +18,9 @@ const badgeVariants = cva(
           "border-border text-foreground [a]:hover:bg-muted [a]:hover:text-muted-foreground",
         ghost: "hover:bg-muted hover:text-muted-foreground dark:hover:bg-muted/50",
         link: "text-primary underline-offset-4 hover:underline",
-        success: "border-transparent bg-success text-white [a&]:hover:bg-success/90",
-        info: "border-transparent bg-info text-white [a&]:hover:bg-info/90",
-        glory: "border-transparent bg-glory text-white [a&]:hover:bg-glory/90",
+        success: "border-transparent bg-success text-success-foreground [a&]:hover:bg-success/90",
+        info: "border-transparent bg-info text-info-foreground [a&]:hover:bg-info/90",
+        glory: "border-transparent bg-glory text-glory-foreground [a&]:hover:bg-glory/90",
         warning:
           "border-transparent bg-warning/10 text-warning [a&]:hover:bg-warning/20",
       },
