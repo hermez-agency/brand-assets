@@ -85,13 +85,13 @@ const pages: ComponentPage[] = [
     name: "Bouton",
     icon: MousePointerClick,
     file: "button",
-    intro: "L'action. Une pilule, dont la variante dit le poids : pleine pour l'action principale, discrète pour le reste.",
+    intro: "L'action. Un rayon par taille (6 px en xs et sm, 8 px en default et lg), et une variante qui dit le poids : pleine pour l'action principale, discrète pour le reste.",
     demos: [
       {
         label: "Variantes",
         node: (
           <div className={row}>
-            {(["default", "secondary", "outline", "ghost", "destructive", "link", "success", "info", "glory", "warning"] as const).map((variant) => (
+            {(["default", "secondary", "outline", "ghost", "destructive", "link"] as const).map((variant) => (
               <Button key={variant} variant={variant}>
                 {variant}
               </Button>
