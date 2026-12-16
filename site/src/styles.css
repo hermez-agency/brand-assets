@@ -86,15 +86,17 @@
 }
 
 /*
- * Le thème sombre, celui du portfolio : fond #141414, texte en pierre claire,
- * orange éclairci (#f2803f) qui porte un texte sombre. Il s'active avec la
- * classe `.dark` sur `<html>`, que le bouton de thème du site pose ; elle ne suit
- * pas le réglage du système.
+ * Le thème sombre : fond stone-950 (#0c0a09), cartes et surfaces dans la même
+ * famille chaude, un cran au-dessus ; texte en pierre claire, orange éclairci
+ * (#f2803f) qui porte un texte sombre. La bordure est un blanc pierre
+ * translucide : elle reste visible sur le fond comme sur une carte. Il s'active
+ * avec la classe `.dark` sur `<html>`, que le bouton de thème du site pose ;
+ * elle ne suit pas le réglage du système.
  */
 .dark {
   color-scheme: dark;
 
-  --background: #141414;
+  --background: #0c0a09;
   --foreground: #fafaf9;
   --card: #1c1917;
   --card-foreground: #fafaf9;
@@ -116,7 +118,7 @@
   --glory: #b595ad;
   --glory-foreground: #141414;
   --warning: #fbbf24;
-  --border: #292524;
+  --border: #fafaf91c;
   --input: #44403c;
   --ring: #f2803f;
 
@@ -188,8 +190,13 @@
 }
 
 @layer base {
+  /* Des barres de défilement fines, de la couleur des bordures, sur une piste
+     transparente. En couche de base : un utilitaire ou une classe qui masque
+     la barre (`scrollbar-width: none`) passe devant. */
   * {
     @apply border-border;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
   }
 
   body {

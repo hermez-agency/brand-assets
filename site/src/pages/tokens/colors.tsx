@@ -6,7 +6,7 @@ const groups: { title: string; intro: string; tokens: [string, string][] }[] = [
     title: "Surfaces",
     intro: "Le fond de la page et les plans posés dessus.",
     tokens: [
-      ["background", "Fond de page — stone-50"],
+      ["background", "Fond de page — stone-50, stone-950 en sombre"],
       ["card", "Cartes, tableaux, panneaux"],
       ["popover", "Menus, fenêtres flottantes"],
       ["muted", "Zones en retrait"],
@@ -38,7 +38,7 @@ const groups: { title: string; intro: string; tokens: [string, string][] }[] = [
   },
   {
     title: "Contours",
-    intro: "Des traits fins, semi-transparents, qui suivent le fond.",
+    intro: "Des traits fins. En sombre, la bordure est un blanc pierre translucide : elle se voit sur le fond comme sur une carte. Les barres de défilement en prennent la couleur.",
     tokens: [
       ["border", "Séparateurs et bordures"],
       ["input", "Bordure des champs"],
