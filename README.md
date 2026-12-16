@@ -38,7 +38,7 @@ les chemins permis sont dans `site/scripts/check-legacy-brand.ts`.
 La DA est celle du portfolio de l'agence (<https://hermez.dev>), reprise de `site/src/styles.css`, seule source des tokens :
 
 - **Logo Hermez** : le h et son point en carré arrondi bordé d'orange (variante 4D « contour »), « hermez » en Outfit 700
-- **Fond** : clair, « stone » — `#fafaf9` (page), `#ffffff` (cartes), bordures `#e7e5e4`. Le thème sombre (fond `#141414`, orange `#f2803f`) est un second jeu de tokens, que le bouton clair/sombre du site active
+- **Fond** : clair, « stone » — `#fafaf9` (page), `#ffffff` (cartes), bordures `#e7e5e4`. Le thème sombre est un second jeu de tokens, que le bouton clair/sombre du site active : fond `#0c0a09` (stone-950), cartes `#1c1917`, surfaces en retrait `#292524`, bordures translucides `#fafaf91c` (blanc pierre à 11 %), contour des champs `#44403c`, orange `#f2803f`. Barres de défilement fines, de la couleur des bordures, sur une piste transparente, dans les deux thèmes
 - **Orange Hermez** : `#e8611a` (logo et glyphes), `#e46212` (anneau de focus), `#bf4a02` sous un texte blanc ; encre `#18181b` / `#1c1917`, texte secondaire `#57534e`
 - **Polices** : Schibsted Grotesk pour les titres (600 sur le site, 800 pour les noms des visuels ; Fontsource), Outfit 700 pour le logotype Hermez seul. Bricolage Grotesque, l'ancienne police des titres, est abandonnée : c'est la police par défaut des sites générés. Le texte courant prend la police du système sur le site ; les visuels, eux, composent le sous-titre en Schibsted 500 pour que le rendu ne dépende pas de la machine
 - **Arrondis** : base `0.75rem` ; carré d'icône à 22,5 % de rayon
@@ -134,7 +134,7 @@ npx shadcn@latest add @hermez/hermez @hermez/button @hermez/dialog @hermez/herme
 
 | Item | Type | Contenu |
 | --- | --- | --- |
-| `hermez` | `registry:style` | Le thème, Schibsted Grotesk et Outfit (Fontsource), les règles de base (corps, titres) |
+| `hermez` | `registry:style` | Le thème, Schibsted Grotesk et Outfit (Fontsource), les règles de base (corps, titres, barres de défilement) |
 | `hermez-theme` | `registry:theme` | Les tokens : couleurs, palette de données, couleurs du logo, typographie, rayons, ombres, mouvement |
 | `hermez-logo` | `registry:component` | `HermezMark` (le symbole en React) et les SVG du logo dans `public/hermez/` |
 | `cn` | `registry:ui` | L'utilitaire de classes des composants |

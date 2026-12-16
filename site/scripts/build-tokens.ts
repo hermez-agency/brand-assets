@@ -4,7 +4,9 @@
  * scripts qui ne peuvent pas lire du CSS.
  *
  * Aucune valeur n'est saisie ici : tout est relu dans `src/styles.css`, seule
- * source. Seul le thème clair est exporté (les blocs `:root`).
+ * source. Le thème clair (les blocs `:root`) donne `color`, `font` et `radius` ;
+ * le thème sombre (le bloc `.dark`) donne `color-dark`, les seules couleurs qu'il
+ * remplace.
  */
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs"
 
@@ -17,6 +19,12 @@ for (const block of css.matchAll(/(?:^|\n):root\s*\{([^}]*)\}/g)) {
   for (const [, name, value] of block[1].matchAll(/(--[\w-]+)\s*:\s*([^;]+);/g)) vars[name] = value.trim()
 }
 
+/** Les couleurs du bloc `.dark`, dans l'ordre. */
+const dark: Record<string, string> = {}
+for (const block of css.matchAll(/(?:^|\n)\.dark\s*\{([^}]*)\}/g)) {
+  for (const [, name, value] of block[1].matchAll(/(--[\w-]+)\s*:\s*([^;]+);/g)) dark[name] = value.trim()
+}
+
 /** Les rayons dérivés, relus dans `@theme inline` : `--radius-md: calc(var(--radius) * 0.8)`. */
 const derived: Record<string, number> = {}
 for (const [, name, factor] of css.matchAll(/--radius-([\w]+)\s*:\s*calc\(var\(--radius\)\s*\*\s*([\d.]+)\)/g)) {
@@ -26,7 +34,13 @@ for (const [, name, factor] of css.matchAll(/--radius-([\w]+)\s*:\s*calc\(var\(-
 type Token = { $type: string; $value: unknown }
 type Group = { [key: string]: Group | Token }
 
-const tokens: { color: Group; font: Group; radius: Group } = { color: {}, font: { family: {} }, radius: {} }
+const tokens: { color: Group; "color-dark": Group; font: Group; radius: Group } = {
+  color: {},
+  "color-dark": {},
+  font: { family: {} },
+  radius: {},
+}
+const isColor = (value: string) => /^#[0-9a-f]{3,8}$/i.test(value)
 
 const rem = (value: string) => {
   const match = value.match(/^([\d.]+)rem$/)
@@ -40,7 +54,7 @@ const families = (value: string) => value.split(",").map((f) => f.trim().replace
 
 for (const [name, value] of Object.entries(vars)) {
   const key = name.slice(2)
-  if (/^#[0-9a-f]{3,8}$/i.test(value)) {
+  if (isColor(value)) {
     tokens.color[key] = { $type: "color", $value: value.toLowerCase() }
   } else if (key.startsWith("typeface-")) {
     ;(tokens.font.family as Group)[key.slice("typeface-".length)] = {
@@ -58,10 +72,14 @@ for (const [name, value] of Object.entries(vars)) {
   }
 }
 
-if (!Object.keys(tokens.color).length || !tokens.radius.base) throw new Error("Aucun token relu dans styles.css")
+for (const [name, value] of Object.entries(dark)) {
+  if (isColor(value)) tokens["color-dark"][name.slice(2)] = { $type: "color", $value: value.toLowerCase() }
+}
+
+if (!Object.keys(tokens.color).length || !Object.keys(tokens["color-dark"]).length || !tokens.radius.base) throw new Error("Aucun token relu dans styles.css")
 
 const out = {
-  $description: "Tokens de la charte Hermez, générés depuis site/src/styles.css (thème clair). Ne pas modifier à la main.",
+  $description: "Tokens de la charte Hermez, générés depuis site/src/styles.css : thème clair, et thème sombre dans color-dark. Ne pas modifier à la main.",
   ...tokens,
 }
 mkdirSync(new URL("public/hermez/", root), { recursive: true })
