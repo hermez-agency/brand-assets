@@ -13,7 +13,7 @@ import { menu, overviewResource, resources } from "./pages"
 import { seedDemoData } from "./pages/resource-view"
 import { applyFrench } from "./lib/fr"
 import { applyStoredTheme, ThemeToggle } from "./lib/theme"
-import { Logo } from "./logo"
+import { Logo, LogoCollapsed } from "./logo"
 import "./fonts"
 import "./styles.css"
 import "./site.css"
@@ -44,6 +44,7 @@ const scope: ScopeInterface = {
   menu,
   decoratorComponent: createAdminLayout({
     logo: <Logo />,
+    logoCollapsed: <LogoCollapsed />,
     topBarEnd: <ThemeToggle />,
     commandPalette: { searchable: true },
     footerMenu: [

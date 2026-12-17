@@ -12,3 +12,8 @@ export function Logo() {
     </span>
   )
 }
+
+/** Le symbole seul, dans la colonne d'icônes repliée de la barre latérale. */
+export function LogoCollapsed() {
+  return <HermezMark className="size-8 shrink-0" />
+}

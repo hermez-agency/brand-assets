@@ -405,7 +405,7 @@ function Demo({ label, resource }: { label: string; resource: ViewResource }) {
 
 const scopeCode = `const scope: ScopeInterface = {
   name: "design-system",
-  decoratorComponent: createAdminLayout({ logo, footerMenu }),
+  decoratorComponent: createAdminLayout({ logo, logoCollapsed, footerMenu }),
   resources: [...pages],
   menu: [overviewResource, { name: "Tokens", items: tokenPages }, …],
 }`
