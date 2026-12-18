@@ -125,7 +125,7 @@ export default definePage({
   title: "Design system",
   icon: LayoutDashboard,
   intro:
-    "L'ADN visuel d'une agence digitale et de ses produits : des gris pierre, un orange pour la marque, des composants partagés.",
+    "L'ADN visuel d'une agence digitale et de ses produits : des neutres de nuit, un orange pour la marque, des composants partagés.",
   view: () => (
     <>
       <Family />

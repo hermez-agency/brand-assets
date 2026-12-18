@@ -8,6 +8,7 @@ import {
   ResourceViewProvider,
   type ScopeInterface,
 } from "react-resource-view"
+import { fr } from "date-fns/locale"
 import { Github } from "lucide-react"
 import { menu, overviewResource, resources } from "./pages"
 import { seedDemoData } from "./pages/resource-view"
@@ -31,6 +32,8 @@ configurePorts({
   appName: "Design system",
   description: "Tokens, composants et implémentation Resource View.",
   appUrl: window.location.origin,
+  // Les mois du calendrier, les jours de la chronologie, la semaine qui commence le lundi.
+  dateLocale: fr,
 })
 
 applyStoredTheme()

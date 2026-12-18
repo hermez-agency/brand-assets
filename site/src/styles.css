@@ -102,7 +102,7 @@
   --card-foreground: #e8ecf8;
   --popover: #0e1428;
   --popover-foreground: #e8ecf8;
-  --primary: #ff7a2f;
+  --primary: #f2803f;
   --primary-foreground: #0b0703;
   --secondary: #141b30;
   --secondary-foreground: #d5dbef;
@@ -120,9 +120,9 @@
   --warning: #ffcc66;
   --border: #c8d7ff1f;
   --input: #252e4b;
-  --ring: #ff7a2f;
+  --ring: #f2803f;
 
-  --chart-1: #ff7a2f;
+  --chart-1: #f2803f;
   --chart-2: #e8ecf8;
   --chart-3: #7cc4ff;
   --chart-4: #5d6787;

@@ -21,13 +21,13 @@ import { CodeBlock, definePage, Example, Section } from "@/lib/doc"
  * dans le stockage du navigateur : pas de serveur.
  */
 
-interface Entry {
+export interface Entry {
   "@id": string
   "@type": string
   id: string
 }
 
-interface Option {
+export interface Option {
   /** La valeur enregistrée est le libellé lui-même : le tableau et le détail l'affichent tels quels. */
   value: string
   /** La couleur du point d'état : un token du thème. */
@@ -121,27 +121,36 @@ function ProductCard({ row }: RowComponentPropsInterface<CatalogProduct>) {
 
 /* ── Suivi : des tickets ───────────────────────────────────────────────── */
 
-interface Ticket extends Entry {
+export interface Ticket extends Entry {
   reference: string
   title: string
   project: string
   status: string
   priority: string
+  /** Le début du travail : la chronologie trace la barre de là à `updatedAt`. */
+  startedAt: string
   updatedAt: string
 }
 
-const ticketStatuses: Option[] = [
+export const ticketStatuses: Option[] = [
   { value: "À faire", tone: "border" },
   { value: "En cours", tone: "info" },
   { value: "En revue", tone: "warning" },
   { value: "Terminé", tone: "success" },
 ]
 
-const priorities: Option[] = [
+export const priorities: Option[] = [
   { value: "Basse", tone: "border" },
   { value: "Normale", tone: "border" },
   { value: "Haute", tone: "destructive" },
 ]
+
+/** Une date ISO, quelques jours plus tôt. */
+const daysBefore = (iso: string, days: number) => {
+  const value = new Date(iso)
+  value.setUTCDate(value.getUTCDate() - days)
+  return value.toISOString().slice(0, 10)
+}
 
 const ticket = (id: number, reference: string, title: string, project: string, status: string, priority: string, updatedAt: string): Ticket => ({
   "@id": `/api/tickets/${id}`,
@@ -152,10 +161,11 @@ const ticket = (id: number, reference: string, title: string, project: string, s
   project,
   status,
   priority,
+  startedAt: daysBefore(updatedAt, 2 + (id % 4)),
   updatedAt,
 })
 
-const TICKETS: Ticket[] = [
+export const TICKETS: Ticket[] = [
   ticket(1, "API-212", "Paginer l'export CSV des factures au-delà de 10 000 lignes", "leadz-api", "En cours", "Haute", "2026-12-14"),
   ticket(2, "WEB-87", "Garder le filtre de la liste après un retour arrière", "portail-client", "En revue", "Normale", "2026-12-12"),
   ticket(3, "API-209", "Renvoyer une 422 lisible quand le SIRET est invalide", "leadz-api", "À faire", "Normale", "2026-12-11"),
@@ -164,7 +174,7 @@ const TICKETS: Ticket[] = [
   ticket(6, "API-198", "Limiter les relances à une par jour et par contact", "leadz-api", "Terminé", "Haute", "2026-12-02"),
 ]
 
-function TicketCard({ row }: RowComponentPropsInterface<Ticket>) {
+export function TicketCard({ row }: RowComponentPropsInterface<Ticket>) {
   if (!row) return null
   const { reference, title, project, status, priority, updatedAt } = row.data
 
@@ -251,7 +261,7 @@ function CompanyCard({ row }: RowComponentPropsInterface<Company>) {
 /* ── Déclarations ──────────────────────────────────────────────────────── */
 
 /** Un champ à choix : `options` nomme les groupes des listes, `valueOptions` remplit le menu du formulaire. */
-const select = (label: string, options: Option[]) => {
+export const select = (label: string, options: Option[]) => {
   const choices = options.map(({ value }) => ({ value, label: value }))
   return { label, type: "select", options: choices, valueOptions: choices }
 }
@@ -395,7 +405,7 @@ createViewResource<Ticket>("showcase_tickets", {
   },
 })`
 
-function Demo({ label, resource }: { label: string; resource: ViewResource }) {
+export function Demo({ label, resource }: { label: string; resource: ViewResource }) {
   return (
     <Example label={label}>
       <ViewResourceContextProvider resource={resource} resourceAction={ActionList.list} scope="design-system" />
