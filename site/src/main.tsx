@@ -17,6 +17,7 @@ import { applyStoredTheme, ThemeToggle } from "./lib/theme"
 import { Logo, LogoCollapsed } from "./logo"
 import "./fonts"
 import "./styles.css"
+import "./sky/hermez-sky.css"
 import "./site.css"
 
 /**
