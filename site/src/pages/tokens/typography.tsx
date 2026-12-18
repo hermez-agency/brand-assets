@@ -40,7 +40,7 @@ export default definePage({
   name: "Typographie",
   icon: Type,
   intro:
-    "Schibsted Grotesk, une grotesque de presse en semi-gras, pour les titres ; la police du système pour le texte. Une échelle courte, trois graisses.",
+    "Space Grotesk, une grotesque géométrique au dessin technique, en semi-gras, pour les titres ; la police du système pour le texte. Une échelle courte, trois graisses.",
   view: () => (
     <>
       <Section

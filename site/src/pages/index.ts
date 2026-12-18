@@ -9,6 +9,7 @@ import landingResource from "./examples/landing"
 import overviewResource from "./overview"
 import registryResource from "./registry"
 import { adminResource, demoResources, listsResource } from "./resource-view"
+import { viewDemoResources, viewsResource } from "./resource-view-views"
 import brandColors from "./tokens/brand-colors"
 import colors from "./tokens/colors"
 import motion from "./tokens/motion"
@@ -21,7 +22,7 @@ const tokenResources = [colors, brandColors, typography, spacing, radius, shadow
 const identityResources = [logoHermez]
 const guideResources = [bloggingResource, illustrationsResource]
 const kitResources = [chatResource]
-const implementationResources = [listsResource, adminResource]
+const implementationResources = [listsResource, viewsResource, adminResource]
 const exampleResources = [landingResource]
 
 /** Toutes les pages du site, dans l'ordre du menu. */
@@ -38,7 +39,7 @@ export const pages = [
 ]
 
 /** Les ressources que le site sait afficher : les pages, plus celles que les démos montrent. */
-export const resources = [...pages, ...demoResources]
+export const resources = [...pages, ...demoResources, ...viewDemoResources]
 
 export const menu: ScopeMenuEntry[] = [
   overviewResource,
