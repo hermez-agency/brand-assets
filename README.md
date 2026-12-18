@@ -136,7 +136,7 @@ npx shadcn@latest add @hermez/hermez @hermez/button @hermez/dialog @hermez/herme
 | --- | --- | --- |
 | `hermez` | `registry:style` | Le thème, Space Grotesk et Outfit (Fontsource), les règles de base (corps, titres, barres de défilement), l'apparence du gabarit d'administration et, en sombre, le fond de nuit et le verre des cartes |
 | `hermez-theme` | `registry:theme` | Les tokens : couleurs, palette de données, couleurs du logo, typographie, rayons, ombres, mouvement |
-| `hermez-sky` | `registry:file` | Le ciel « Orbite », à la demande : trois voiles de couleur discrets (violet, sarcelle, braise orange) sur le fond de nuit, en sombre, sans étoiles ni mouvement. Une feuille (`src/styles/hermez-sky.css`) à importer après le style ; pour une vitrine ou une doc, pas pour une application de travail |
+| `hermez-sky` | `registry:file` | Le ciel « Orbite », à la demande : quatre halos ronds discrets (violet, rose, sarcelle, braise orange) sur le fond de nuit, en sombre, que le défilement déplace en parallaxe sur deux plans, sans script. Une feuille (`src/styles/hermez-sky.css`) à importer après le style ; pour une vitrine ou une doc, pas pour une application de travail |
 | `hermez-logo` | `registry:component` | `HermezMark` (le symbole en React) et les SVG du logo dans `public/hermez/` |
 | `cn` | `registry:ui` | L'utilitaire de classes des composants |
 | `chat`, `chat-message`, `chat-parts`… | `registry:ui` | Le kit de chat IA (messages et parts au format TanStack AI, saisie, sélecteur de modèle, historique, progression), thèmes clair et sombre ; `chat` les installe tous |

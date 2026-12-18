@@ -23,7 +23,7 @@
       "name": "hermez-sky",
       "type": "registry:file",
       "title": "Ciel Orbite",
-      "description": "Le ciel du thème « Orbite », en sombre et à la demande : trois voiles de couleur discrets sur le fond de nuit, comme une galaxie lointaine, sans étoiles ni mouvement. Une feuille de style à importer après le style Hermez, pour une vitrine, une doc ou un bac à sable.",
+      "description": "Le ciel du thème « Orbite », en sombre et à la demande : quatre halos ronds discrets sur le fond de nuit (violet, rose, sarcelle, braise orange), que le défilement déplace en parallaxe sur deux plans, sans script. Une feuille de style à importer après le style Hermez, pour une vitrine, une doc ou un bac à sable.",
       "registryDependencies": [
         "hermez"
       ],
