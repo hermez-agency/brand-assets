@@ -40,12 +40,12 @@ La DA est celle du portfolio de l'agence (<https://hermez.dev>), reprise de `sit
 - **Logo Hermez** : le h et son point en carré arrondi bordé d'orange (variante 4D « contour »), « hermez » en Outfit 700
 - **Fond** : clair, « stone » — `#fafaf9` (page), `#ffffff` (cartes), bordures `#e7e5e4`. Le thème sombre est un second jeu de tokens, que le bouton clair/sombre du site active : fond `#0c0a09` (stone-950), cartes `#1c1917`, surfaces en retrait `#292524`, bordures translucides `#fafaf91c` (blanc pierre à 11 %), contour des champs `#44403c`, orange `#f2803f`. Barres de défilement fines, de la couleur des bordures, sur une piste transparente, dans les deux thèmes
 - **Orange Hermez** : `#e8611a` (logo et glyphes), `#e46212` (anneau de focus), `#bf4a02` sous un texte blanc ; encre `#18181b` / `#1c1917`, texte secondaire `#57534e`
-- **Polices** : Schibsted Grotesk pour les titres (600 sur le site, 800 pour les noms des visuels ; Fontsource), Outfit 700 pour le logotype Hermez seul. Bricolage Grotesque, l'ancienne police des titres, est abandonnée : c'est la police par défaut des sites générés. Le texte courant prend la police du système sur le site ; les visuels, eux, composent le sous-titre en Schibsted 500 pour que le rendu ne dépende pas de la machine
+- **Polices** : Space Grotesk pour les titres (600 sur le site, 700, sa graisse maximale, pour les noms des visuels ; Fontsource), Outfit 700 pour le logotype Hermez seul. Bricolage Grotesque, l'ancienne police des titres, est abandonnée : c'est la police par défaut des sites générés. Le texte courant prend la police du système sur le site ; les visuels, eux, composent le sous-titre en Space Grotesk 500 pour que le rendu ne dépende pas de la machine
 - **Arrondis** : base `0.75rem` ; carré d'icône à 22,5 % de rayon
 - **Fonds** : plats, `#fafaf9` sur les visuels comme sur le site — sans halo ni lueur de couleur, ni dégradé franc ni texture
 - **Identité produit** : chaque produit garde sa mascotte ou son logo et ne les change pas : le logo « Écran » de Ponos (un écran sombre à deux yeux sous une flamme, dans le cadre du symbole Hermez) et sa mascotte à plat, en trois formes et deux oranges, le ninja Leadzy, le logo maison d'Opoil. Les autres ont un glyphe en gros trait arrondi, dans l'esprit du symbole Hermez
 - **Icône** : 1024 × 1024, carré à coins arrondis, fond blanc, bordure orange de 44 px, mascotte ou glyphe centré
-- **Bannière** : 1536 × 672 — mascotte à gauche, nom du produit en Schibsted Grotesk 800 (réduit jusqu'à tenir entier dans sa colonne, jamais coupé), sous-titre **en anglais**, signature « A Hermez product »
+- **Bannière** : 1536 × 672 — mascotte à gauche, nom du produit en Space Grotesk 700 (réduit jusqu'à tenir entier dans sa colonne, jamais coupé), sous-titre **en anglais**, signature « A Hermez product »
 - **Card** : `card.png`, 1280 × 600 (32:15, le cadre des cards du portfolio), même mise en page avec des marges plus larges pour qu'un recadrage ne morde pas le texte
 - **Image Open Graph** : `og.png`, 1200 × 630 (1,91:1, le ratio des aperçus de liens LinkedIn, X et Slack, qui ne la recadrent donc pas), même mise en page ; marges de 110 px, nom réduit jusqu'à tenir entier et signature « A Hermez product » dans la zone sûre centrale
 - **Taille minimale du nom** : `pnpm visuals:build` relève la taille finale du nom dans Chrome et échoue, en nommant le produit et le format, si elle passe sous 60 px (bannière), 54 px (card) ou 56 px (Open Graph) — soit environ 9 % de la hauteur du cadre. Les noms actuels restent au-dessus (le plus long, `react-resource-view`, tombe à 86, 70 et 62 px). Les seuils sont dans `minNameSize`, `site/scripts/build-visuals.ts`
@@ -134,7 +134,7 @@ npx shadcn@latest add @hermez/hermez @hermez/button @hermez/dialog @hermez/herme
 
 | Item | Type | Contenu |
 | --- | --- | --- |
-| `hermez` | `registry:style` | Le thème, Schibsted Grotesk et Outfit (Fontsource), les règles de base (corps, titres, barres de défilement) |
+| `hermez` | `registry:style` | Le thème, Space Grotesk et Outfit (Fontsource), les règles de base (corps, titres, barres de défilement) |
 | `hermez-theme` | `registry:theme` | Les tokens : couleurs, palette de données, couleurs du logo, typographie, rayons, ombres, mouvement |
 | `hermez-logo` | `registry:component` | `HermezMark` (le symbole en React) et les SVG du logo dans `public/hermez/` |
 | `cn` | `registry:ui` | L'utilitaire de classes des composants |

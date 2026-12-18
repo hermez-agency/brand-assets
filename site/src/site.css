@@ -40,3 +40,18 @@
   bottom: -16px;
   background: var(--crop-line) 100% 0 / 10px 1px no-repeat, var(--crop-line) 0 100% / 1px 10px no-repeat;
 }
+
+/*
+ * Le champ d'étoiles du thème « Orbite », en sombre seulement : trois couches
+ * de points fins à des pas différents, fixes sous le contenu.
+ */
+.dark body {
+  background-image:
+    radial-gradient(circle at 20px 30px, #e8ecf8cc 0 1px, transparent 1.6px),
+    radial-gradient(circle at 140px 90px, #e8ecf880 0 0.8px, transparent 1.3px),
+    radial-gradient(circle at 260px 170px, #ffd9bf99 0 1.2px, transparent 1.8px),
+    radial-gradient(circle at 330px 260px, #7cc4ff80 0 0.8px, transparent 1.3px),
+    radial-gradient(circle at 75px 220px, #e8ecf859 0 0.7px, transparent 1.2px);
+  background-size: 360px 300px;
+  background-attachment: fixed;
+}

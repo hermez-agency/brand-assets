@@ -49,7 +49,7 @@ const rem = (value: string) => {
 }
 const round = (n: number) => `${Math.round(n * 10000) / 10000}rem`
 
-/** `'Schibsted Grotesk Variable', ui-sans-serif, …` → liste de familles. */
+/** `'Space Grotesk Variable', ui-sans-serif, …` → liste de familles. */
 const families = (value: string) => value.split(",").map((f) => f.trim().replace(/^'(.*)'$/, "$1"))
 
 for (const [name, value] of Object.entries(vars)) {

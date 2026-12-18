@@ -155,7 +155,7 @@ export default definePage({
           </p>
         </Row>
 
-        <Row title="Typographie" caption="Schibsted Grotesk pour les titres, le système pour le texte" to={typography}>
+        <Row title="Typographie" caption="Space Grotesk pour les titres, le système pour le texte" to={typography}>
           <dl className="divide-y divide-border">
             {typeScale.map(({ size, weight, className, sample }) => (
               <div key={size} className="flex items-baseline gap-6 py-3 first:pt-0 last:pb-0">

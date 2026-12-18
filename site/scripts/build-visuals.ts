@@ -39,16 +39,16 @@ const chrome = process.env.CHROME ?? "google-chrome"
 
 const font = (file: string) =>
   pathToFileURL(path(new URL(`node_modules/${file}`, root))).href
-const heading = font("@fontsource-variable/schibsted-grotesk/files/schibsted-grotesk-latin-wght-normal.woff2")
+const heading = font("@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2")
 const symbol = pathToFileURL(path(new URL("public/hermez/hermez-symbol.svg", root))).href
 const logo = pathToFileURL(path(new URL("public/hermez/hermez-logo.svg", root))).href
 const markUrl = (file: string) => pathToFileURL(path(new URL(`scripts/visuals/${file}`, root))).href
 
 const css = `
-  @font-face { font-family: "Schibsted Grotesk"; src: url("${heading}"); font-weight: 400 900; }
+  @font-face { font-family: "Space Grotesk"; src: url("${heading}"); font-weight: 300 700; }
   * { box-sizing: border-box; margin: 0; }
   html, body { background: transparent; }
-  body { font-family: "Schibsted Grotesk", system-ui, sans-serif; color: #1c1917; }
+  body { font-family: "Space Grotesk", system-ui, sans-serif; color: #1c1917; }
 `
 
 /** Taille de la mascotte ou du glyphe dans la tuile 1024 × 1024. */
@@ -87,7 +87,7 @@ function banner(p: Product, width: number, height: number, pad: number, markHeig
     .mark { flex: none; width: ${markHeight}px; display: grid; place-items: center; }
     .mark img { display: block; width: ${markWidth}px; height: auto; }
     .text { flex: 1; min-width: 0; }
-    .name { display: inline-block; white-space: nowrap; font-weight: 800; font-size: ${Math.round(height * 0.2)}px; line-height: 1.05; letter-spacing: -0.02em; }
+    .name { display: inline-block; white-space: nowrap; font-weight: 700; font-size: ${Math.round(height * 0.2)}px; line-height: 1.05; letter-spacing: -0.02em; }
     .tagline { margin-top: ${Math.round(height * 0.03)}px; font-size: ${Math.round(height * 0.058)}px; font-weight: 500; line-height: 1.25; color: #57534e; }
     .sign { margin-top: ${Math.round(height * 0.07)}px; display: flex; align-items: center; gap: 12px; font-size: ${Math.round(height * 0.04)}px; font-weight: 600; color: #78716c; }
     .sign img { width: ${Math.round(height * 0.06)}px; height: ${Math.round(height * 0.06)}px; }
@@ -146,7 +146,7 @@ function sheet(): string {
   }).join("")
   return `<style>${css}
     body { width: 2400px; padding: 56px; background: #fafaf9; }
-    h1 { font-size: 44px; font-weight: 800; margin-bottom: 40px; }
+    h1 { font-size: 44px; font-weight: 700; margin-bottom: 40px; }
     figure { display: grid; grid-template-columns: 1136px 592px 180px; gap: 32px; align-items: center; margin-bottom: 36px; position: relative; }
     figcaption { position: absolute; top: -26px; left: 0; font-size: 20px; color: #78716c; }
     img.b { width: 1136px; border-radius: 12px; box-shadow: 0 0 0 1px #e7e5e4; }

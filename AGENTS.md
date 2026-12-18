@@ -23,7 +23,7 @@ Il n'y a ni test ni lint.
 
 - Les tokens vivent dans `site/src/styles.css`, seule source. Les pages de tokens relisent les variables dans le navigateur (`useCssVar`), elles ne les recopient pas.
 - Les composants shadcn sont dans `site/src/ui` (copie de ceux de Resource View).
-- Un seul thème, celui du portfolio de l'agence (`hermez.dev`) : gris « stone », orange `#e46212` (en `#bf4a02` sous un texte blanc), Schibsted Grotesk pour les titres (Fontsource, `src/fonts.ts` ; Bricolage Grotesque est abandonnée, ne pas y revenir), police du système pour le texte. Clair par défaut : `dark:` ne dépend que d'une classe `.dark` (jeu de tokens sombres dans `styles.css`), que pose le bouton clair/sombre de la barre du haut (`src/lib/theme.tsx`, choix gardé dans le navigateur, sans suivre le réglage du système).
+- Un seul thème, « Orbite », tech et d'humeur spatiale : neutres froids bleutés (nuit `#05070d` en sombre, `#f5f7fb` en clair), orange nova `#ff7a2f` en sombre et `#c2410c` sous un texte blanc en clair, rayon de base 0.375rem, champ d'étoiles en sombre (`site.css`), Space Grotesk pour les titres, site et visuels (Fontsource, `src/fonts.ts` ; Schibsted Grotesk ne sert plus, Bricolage Grotesque est abandonnée, ne pas y revenir), police du système pour le texte. Clair par défaut : `dark:` ne dépend que d'une classe `.dark` (jeu de tokens sombres dans `styles.css`), que pose le bouton clair/sombre de la barre du haut (`src/lib/theme.tsx`, choix gardé dans le navigateur, sans suivre le réglage du système).
 - Les titres (`h1`–`h6`) prennent la police et la graisse du thème par des règles hors couche dans `styles.css`, qui priment sur les utilitaires `font-semibold` ou `tracking-tight` posés dans les pages. L'approche serrée ne vaut que pour les `h1`, de moitié pour les `h2`, nulle en dessous.
 - `site/src/site.css` porte les retouches propres au site, hors registry : les repères de coupe (`CropMarks` dans `src/lib/doc.tsx`), signature réservée aux planches de la vue d'ensemble. Le menu du gabarit reste la sidebar de shadcn telle quelle : ne pas la retoucher.
 - Chaque page est une ressource Resource View (`definePage` dans `src/lib/doc.tsx`) ; le menu est dans `src/pages/index.ts`. Une page par famille de tokens (`src/pages/tokens`) et par composant (`src/pages/components/index.tsx`) : ajouter un token ou un composant, c'est ajouter sa page.
@@ -58,7 +58,7 @@ Chaque projet a son propre dossier sous `projects/`, nommé exactement comme le 
 
 ## Conventions
 
-- **DA** : celle du portfolio Hermez, décrite dans le README (fond clair `#fafaf9`, orange `#e8611a`, Schibsted Grotesk). L'ancien système (slate-900, glyphe Lucide, sky `#38bdf8`) ne reste que sur les projets pas encore refaits
+- **DA** : celle du portfolio Hermez, décrite dans le README (fond clair `#fafaf9`, orange `#e8611a`, Space Grotesk). L'ancien système (slate-900, glyphe Lucide, sky `#38bdf8`) ne reste que sur les projets pas encore refaits
 - **Icône** : 1024 × 1024, carré à coins arrondis, bordure orange ; **bannière** : 1536 × 672 ; **card** : `card.png`, 1280 × 600 ; **Open Graph** : `og.png`, 1200 × 630
 - **Une mascotte ou un logo validé ne se redessine pas** : on le recopie de son dépôt. Orange pour tous les produits, sauf Opoil (son bleu pétrole) et Hermez, exceptions décrites dans le README, ne pas les dupliquer ici
 
