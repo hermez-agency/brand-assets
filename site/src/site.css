@@ -1,7 +1,7 @@
 /*
  * Les retouches propres à ce site, hors du design system : elles ne partent
- * pas dans le registry. Le menu du gabarit reste la sidebar de shadcn, sans
- * retouche.
+ * pas dans le registry. L'apparence du gabarit d'administration, elle, est
+ * dans `styles.css`.
  */
 
 /*
@@ -132,8 +132,8 @@
 /*
  * Le verre : en sombre, cartes, popovers et dialogues sont des plaques
  * translucides qui floutent le ciel derrière elles. Pas de reflet peint : une
- * arête claire en haut, un filet, rien d'autre. La barre du haut est du même
- * verre.
+ * arête claire en haut, un filet, rien d'autre. (La barre du haut du gabarit
+ * est dans `styles.css` : elle part dans le registry.)
  */
 .dark :is(.bg-card, .bg-popover) {
   background-color: rgb(13 18 34 / 0.58);
@@ -142,97 +142,4 @@
   box-shadow:
     inset 0 1px 0 rgb(232 236 248 / 0.09),
     0 16px 40px -24px rgb(0 0 0 / 0.8);
-}
-
-.dark body main > header {
-  background-color: rgb(5 7 13 / 0.55);
-  backdrop-filter: blur(20px) saturate(140%);
-  -webkit-backdrop-filter: blur(20px) saturate(140%);
-}
-
-/*
- * L'entrée active du menu. Le gabarit la remplit d'orange plein : sur la nuit,
- * un aplat de cette taille écrase tout le reste et l'orange y paraît délavé.
- * L'accent se réserve aux petites choses : ici un fond à peine teinté, le
- * libellé et l'icône en orange, un filet. Seule retouche faite au menu.
- */
-/* `[data-slot="sidebar-menu"] …` : le menu replié en icônes a ses propres boutons. */
-:is([data-slot="sidebar-menu-button"], [data-slot="sidebar-menu-sub-button"])[data-active],
-[data-slot="sidebar-menu"] :is(a, button)[data-active] {
-  background-color: color-mix(in oklab, var(--primary) 12%, transparent);
-  color: var(--primary);
-  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--primary) 22%, transparent);
-  font-weight: 500;
-}
-
-/*
- * Le survol d'une entrée du menu : le fond s'éclaire d'un cran, à plat, l'icône
- * avance de deux pixels et prend l'orange, et une étoile s'allume au bout de la
- * ligne : un point orange qui glisse en place. Des transitions courtes, sur la
- * couleur, l'opacité et le déplacement seulement.
- */
-:is([data-slot="sidebar-menu-button"], [data-slot="sidebar-menu-sub-button"]) {
-  position: relative;
-  transition:
-    background-color var(--duration-base) var(--ease-standard),
-    color var(--duration-base) var(--ease-standard);
-}
-
-:is([data-slot="sidebar-menu-button"], [data-slot="sidebar-menu-sub-button"]) > svg:first-child {
-  transition:
-    translate var(--duration-base) var(--ease-standard),
-    color var(--duration-base) var(--ease-standard);
-}
-
-/* La place de l'étoile : un libellé trop long se coupe avant elle. */
-:is([data-slot="sidebar-menu-button"], [data-slot="sidebar-menu-sub-button"])[href] {
-  padding-right: 28px;
-}
-
-:is([data-slot="sidebar-menu-button"], [data-slot="sidebar-menu-sub-button"])[href]::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  right: 12px;
-  width: 4px;
-  height: 4px;
-  margin-top: -2px;
-  border-radius: 50%;
-  background: var(--primary);
-  opacity: 0;
-  translate: -8px 0;
-  transition:
-    opacity var(--duration-base) var(--ease-standard),
-    translate var(--duration-slow) var(--ease-standard);
-  pointer-events: none;
-}
-
-:is([data-slot="sidebar-menu-button"], [data-slot="sidebar-menu-sub-button"]):not([data-active]):hover {
-  background-color: color-mix(in oklab, var(--foreground) 6%, transparent);
-  color: var(--foreground);
-}
-
-:is([data-slot="sidebar-menu-button"], [data-slot="sidebar-menu-sub-button"]):hover > svg:first-child {
-  translate: 2px 0;
-  color: var(--primary);
-}
-
-:is([data-slot="sidebar-menu-button"], [data-slot="sidebar-menu-sub-button"]):hover::after {
-  opacity: 1;
-  translate: 0 0;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  :is([data-slot="sidebar-menu-button"], [data-slot="sidebar-menu-sub-button"]):hover > svg:first-child {
-    translate: none;
-  }
-
-  /* La place de l'étoile : un libellé trop long se coupe avant elle. */
-:is([data-slot="sidebar-menu-button"], [data-slot="sidebar-menu-sub-button"])[href] {
-  padding-right: 28px;
-}
-
-:is([data-slot="sidebar-menu-button"], [data-slot="sidebar-menu-sub-button"])[href]::after {
-    translate: 0 0;
-  }
 }

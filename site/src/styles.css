@@ -245,3 +245,101 @@
 :where(h3, h4, h5, h6) {
   letter-spacing: 0;
 }
+
+/*
+ * Le gabarit d'administration de Resource View (`AdminLayout`) : son apparence
+ * se décide ici, pas dans le paquet. Le paquet donne la structure et des
+ * repères `data-slot` ; ces règles, hors couche, priment sur ses utilitaires et
+ * partent dans le registry avec le reste du style. Changer le menu ou la barre
+ * du haut, c'est le faire ici : les sites qui reprennent le style suivent.
+ *
+ * L'entrée active : un aplat d'orange de cette taille écrase le menu, et
+ * l'orange y paraît délavé sur un fond sombre. Un fond à peine teinté, le
+ * libellé et l'icône en orange, un filet. Vaut aussi pour le menu replié en
+ * icônes.
+ */
+[data-slot="sidebar-menu"] :is(a, button)[data-active] {
+  background-color: color-mix(in oklab, var(--primary) 12%, transparent);
+  color: var(--primary);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--primary) 22%, transparent);
+}
+
+/*
+ * Le survol d'une entrée : le fond s'éclaire d'un cran, à plat, et l'icône
+ * avance de deux pixels en prenant l'orange.
+ */
+[data-slot="sidebar-menu"] :is(a, button) {
+  transition:
+    background-color var(--duration-base) var(--ease-standard),
+    color var(--duration-base) var(--ease-standard);
+}
+
+[data-slot="sidebar-menu"] :is(a, button) > svg:first-child {
+  transition:
+    translate var(--duration-base) var(--ease-standard),
+    color var(--duration-base) var(--ease-standard);
+}
+
+[data-slot="sidebar-menu"] :is(a, button):not([data-active]):hover {
+  background-color: color-mix(in oklab, var(--foreground) 6%, transparent);
+  color: var(--foreground);
+}
+
+[data-slot="sidebar-menu"] :is(a, button):hover > svg:first-child {
+  translate: 2px 0;
+  color: var(--primary);
+}
+
+/*
+ * Menu déplié seulement : au survol d'un lien, un point orange s'allume au bout
+ * de la ligne en glissant en place. Le lien lui garde sa place à droite, un
+ * libellé trop long se coupe avant lui.
+ */
+[data-slot="sidebar"][data-state="expanded"] [data-slot="sidebar-menu"] a {
+  position: relative;
+  padding-right: 28px;
+}
+
+[data-slot="sidebar"][data-state="expanded"] [data-slot="sidebar-menu"] a::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  width: 4px;
+  height: 4px;
+  margin-top: -2px;
+  border-radius: 50%;
+  background: var(--primary);
+  opacity: 0;
+  translate: -8px 0;
+  transition:
+    opacity var(--duration-base) var(--ease-standard),
+    translate var(--duration-slow) var(--ease-standard);
+  pointer-events: none;
+}
+
+[data-slot="sidebar"][data-state="expanded"] [data-slot="sidebar-menu"] a:hover::after {
+  opacity: 1;
+  translate: 0 0;
+}
+
+/*
+ * La barre du haut : du verre sur le fond de la page, dans les deux modes.
+ * `admin-top-bar` est le repère du paquet ; le second sélecteur vaut pour les
+ * versions qui ne le posent pas encore.
+ */
+:is([data-slot="admin-top-bar"], [data-slot="sidebar-inset"] > header) {
+  background-color: color-mix(in oklab, var(--background) 60%, transparent);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-slot="sidebar-menu"] :is(a, button):hover > svg:first-child {
+    translate: none;
+  }
+
+  [data-slot="sidebar"][data-state="expanded"] [data-slot="sidebar-menu"] a::after {
+    translate: 0 0;
+  }
+}
