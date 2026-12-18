@@ -7,7 +7,7 @@
       "name": "hermez",
       "type": "registry:style",
       "title": "Hermez",
-      "description": "Le style Hermez : thème, polices (Schibsted Grotesk, Outfit) et règles de base (corps, titres). À installer en premier.",
+      "description": "Le style Hermez : thème, polices (Space Grotesk, Outfit), règles de base (corps, titres), apparence du gabarit d'administration et, en sombre, fond de nuit et verre des cartes. À installer en premier.",
       "registryDependencies": [
         "hermez-theme",
         "cn"
@@ -18,6 +18,22 @@
       "type": "registry:theme",
       "title": "Thème Hermez",
       "description": "Les tokens : couleurs sémantiques, palette de données, couleurs du logo, typographie, rayons, ombres et mouvement."
+    },
+    {
+      "name": "hermez-sky",
+      "type": "registry:file",
+      "title": "Ciel Orbite",
+      "description": "Le ciel du thème « Orbite », en sombre et à la demande : trois voiles de couleur discrets sur le fond de nuit, comme une galaxie lointaine, sans étoiles ni mouvement. Une feuille de style à importer après le style Hermez, pour une vitrine, une doc ou un bac à sable.",
+      "registryDependencies": [
+        "hermez"
+      ],
+      "files": [
+        {
+          "path": "src/sky/hermez-sky.css",
+          "type": "registry:file",
+          "target": "~/src/styles/hermez-sky.css"
+        }
+      ]
     },
     {
       "name": "hermez-logo",
