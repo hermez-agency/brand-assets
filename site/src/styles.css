@@ -1,9 +1,9 @@
 @import "tailwindcss";
 @source "../node_modules/react-resource-view/dist";
 
-/* Le site est clair par défaut : la variante `dark:` des composants ne dépend
+/* Le sombre est le thème par défaut : la variante `dark:` des composants ne dépend
    que d'une classe `.dark`, pas du réglage du système. Le bouton de la barre du
-   haut la pose (`src/lib/theme.tsx`). */
+   haut la pose ou l'ôte (`src/lib/theme.tsx`). */
 @custom-variant dark (&:is(.dark *));
 
 /*

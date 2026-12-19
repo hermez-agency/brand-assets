@@ -3,18 +3,19 @@ import { Moon, Sun } from "lucide-react"
 import { Button } from "@/ui/button"
 
 /*
- * Le thème du site : clair par défaut, sombre sur demande. Le choix est une
+ * Le thème du site : sombre par défaut, clair sur demande. Le choix est une
  * classe `.dark` sur `<html>`, gardée dans le navigateur d'une page à l'autre ;
- * il ne suit pas le réglage du système.
+ * il ne suit pas le réglage du système. `index.html` pose la classe avant le
+ * premier rendu (même règle), pour qu'aucun flash clair ne passe.
  */
 const KEY = "hermez-theme"
 const listeners = new Set<() => void>()
 
 function stored(): boolean {
   try {
-    return localStorage.getItem(KEY) === "dark"
+    return localStorage.getItem(KEY) !== "light"
   } catch {
-    return false
+    return true
   }
 }
 

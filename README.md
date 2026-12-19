@@ -130,6 +130,28 @@ Pour installer par nom, déclarer le registry une fois dans `components.json` :
 npx shadcn@latest add @hermez/hermez @hermez/button @hermez/dialog @hermez/hermez-logo
 ```
 
+### Sombre par défaut
+
+Les sites Hermez qui utilisent Brand Assets sont **sombres par défaut**, sans
+dépendre de `prefers-color-scheme`. Le registry ne peut pas le porter (du CSS ne
+pose pas une classe sur `<html>`) : chaque site pose `.dark` sur `<html>` dès le
+premier rendu, dans le HTML (`<html class="dark">`) ou par un script inline dans
+`<head>`, pour qu'aucun flash clair ne passe :
+
+```html
+<script>
+  try {
+    if (localStorage.getItem("hermez-theme") !== "light") document.documentElement.classList.add("dark")
+  } catch (e) {
+    document.documentElement.classList.add("dark")
+  }
+</script>
+```
+
+Les couleurs sont celles du bloc `.dark` du thème `hermez`, à ne pas réinventer.
+Un site qui veut rester en clair ne pose simplement pas la classe : rien dans le
+registry ne l'en empêche.
+
 ### Items
 
 | Item | Type | Contenu |

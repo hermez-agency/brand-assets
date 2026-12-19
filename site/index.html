@@ -1,8 +1,14 @@
 <!doctype html>
-<html lang="fr" class="h-full">
+<html lang="fr" class="h-full dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      // Sombre par défaut, avant le premier rendu ; seul un choix « clair » gardé l'ôte.
+      try {
+        if (localStorage.getItem("hermez-theme") === "light") document.documentElement.classList.remove("dark")
+      } catch (e) {}
+    </script>
     <title>Brand Assets — Design system</title>
     <meta
       name="description"
