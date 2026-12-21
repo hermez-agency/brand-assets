@@ -77,7 +77,7 @@ Les quatre SVG complets sont dans `site/src/illustrations/examples/`. Sujet : «
 
 **Hermez — `hermez-ordre.svg`.** Avant : cinq tuiles `surface` jetées à gauche, deux points `mute`. Flux : un rail `line` de 8. Après : un cercle `ink` (trait 12) dans un halo `soft`, avec un seul point `accent` au centre. Métaphore unique (désordre → centre), neuf formes, foyer net : le modèle de base.
 
-**Ponos — `ponos-ordre.svg`.** Même avant et même rail ; l'après est un « écran » (rect `rx` 40, trait `ink` 8) qui contient deux lignes `line` rangées et une barre `accent`, plus une pastille `soft` cerclée d'`accent`. Une seule métaphore (le contenant), pensée pour le fond sombre de la marque, sans reprendre le logo « Écran ».
+**Ponos — `ponos-ordre.svg`.** Même avant et même rail ; l'après est un « écran » (rect `rx` 40, trait `ink` 8) qui contient deux lignes `line` rangées et une barre `accent`, plus une pastille `soft` cerclée d'`accent`. Une seule métaphore (le contenant), pensée pour le fond sombre de la marque, sans reprendre le logo de Ponos.
 
 **React Resource View — `react-resource-view-ordre.svg`.** L'après est une grille 3 × 3 de tuiles à trait `ink` 8 dont la case centrale est `accent` : la ressource tirée d'un tableau. Le rail s'arrête à la grille : le flux entre dans le tableau. Deux métaphores combinées (grille + sélection), à ne pas dépasser.
 

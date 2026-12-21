@@ -1,5 +1,5 @@
 import { Hexagon } from "lucide-react"
-import { definePage, Example, Section, useCssVar } from "@/lib/doc"
+import { definePage, Section, useCssVar } from "@/lib/doc"
 import { HermezMark } from "@/identity/hermez-mark"
 
 /** Où les fichiers sont publiés : les autres projets les reprennent à cette adresse. */
@@ -7,6 +7,9 @@ const publicBase = "https://hermez.dev/brand-assets/hermez/"
 
 /** Un fichier du logo, tel que servi par le site (le préfixe suit `SITE_BASE`). */
 const asset = (name: string) => `${import.meta.env.BASE_URL}hermez/${name}`
+
+/** Le symbole ou le logo complet, dans sa version pour fond clair ou sombre. */
+const version = (name: "symbol" | "logo", dark: boolean) => asset(`hermez-${name}${dark ? "-dark" : ""}.svg`)
 
 const files = [
   ["hermez-symbol.svg", "Symbole, version claire"],
@@ -65,6 +68,72 @@ function Wordmark({ dark = false, className = "" }: { dark?: boolean; className?
   )
 }
 
+/**
+ * Un exemple posé sur le fond de sa version du logo, clair ou sombre. Ce fond
+ * et son texte sont fixes : ils ne suivent pas le thème du site, sans quoi le
+ * logotype à l'encre se retrouverait sur une carte sombre.
+ */
+function Ground({
+  dark = false,
+  label,
+  children,
+  className = "",
+}: {
+  dark?: boolean
+  label: string
+  children: React.ReactNode
+  className?: string
+}) {
+  return (
+    <div
+      className={`overflow-hidden rounded-xl border border-border ${dark ? "bg-hermez-dark text-white/60" : "bg-white text-hermez-ink/70"}`}
+    >
+      <p className={`border-b px-4 py-3 text-sm ${dark ? "border-white/15" : "border-black/10"}`}>{label}</p>
+      <div className={`p-6 ${className}`}>{children}</div>
+    </div>
+  )
+}
+
+/** Le même exemple sur les deux fonds, chacun avec la version du logo qui lui revient. */
+function Grounds({
+  label,
+  children,
+  className,
+}: {
+  label?: string
+  children: (dark: boolean) => React.ReactNode
+  className?: string
+}) {
+  return (
+    <div className="grid gap-4 md:grid-cols-2">
+      {[false, true].map((dark) => {
+        const ground = dark ? "Fond sombre" : "Fond clair"
+        return (
+          <Ground key={ground} dark={dark} label={label ? `${label} · ${ground.toLowerCase()}` : ground} className={className}>
+            {children(dark)}
+          </Ground>
+        )
+      })}
+    </div>
+  )
+}
+
+/** Une taille minimale : l'exemple sur les deux fonds, et sa règle dessous. */
+function Minimum({ title, note, children }: { title: string; note: string; children: (dark: boolean) => React.ReactNode }) {
+  return (
+    <div className="overflow-hidden rounded-xl border border-border bg-card">
+      <div className="grid grid-cols-2">
+        <div className="flex h-16 items-center justify-center bg-white">{children(false)}</div>
+        <div className="flex h-16 items-center justify-center bg-hermez-dark">{children(true)}</div>
+      </div>
+      <div className="border-t border-border p-4">
+        <p className="text-sm font-medium">{title}</p>
+        <p className="text-xs text-muted-foreground">{note}</p>
+      </div>
+    </div>
+  )
+}
+
 /** Un usage à éviter : l'exemple, barré d'une croix, et ce qu'il ne faut pas faire. */
 function Avoid({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -92,21 +161,14 @@ export default definePage({
         title="Versions"
         intro="Le symbole seul et le logo complet, sur fond clair et sur fond sombre."
       >
-        <div className="grid gap-4 sm:grid-cols-2">
-          <Example label="Fond clair" className="flex flex-col items-center gap-8">
-            <img src={asset("hermez-symbol.svg")} alt="Symbole Hermez, version claire" className="size-24" />
-            <img src={asset("hermez-logo.svg")} alt="Logo Hermez, version claire" className="h-16" />
-          </Example>
-          <div className="overflow-hidden rounded-xl border border-border bg-hermez-dark">
-            <p className="border-b border-white/15 px-4 py-3 text-sm text-white/60">
-              Fond sombre
-            </p>
-            <div className="flex flex-col items-center gap-8 p-6">
-              <img src={asset("hermez-symbol-dark.svg")} alt="Symbole Hermez, version sombre" className="size-24" />
-              <img src={asset("hermez-logo-dark.svg")} alt="Logo Hermez, version sombre" className="h-16" />
-            </div>
-          </div>
-        </div>
+        <Grounds className="flex flex-col items-center gap-8">
+          {(dark) => (
+            <>
+              <img src={version("symbol", dark)} alt={`Symbole Hermez, version ${dark ? "sombre" : "claire"}`} className="size-24" />
+              <img src={version("logo", dark)} alt={`Logo Hermez, version ${dark ? "sombre" : "claire"}`} className="h-16" />
+            </>
+          )}
+        </Grounds>
         <p className="max-w-2xl text-sm text-muted-foreground">
           Version sombre : fond du carré <span className="font-mono">#141414</span>, bordure{" "}
           <span className="font-mono">#E8611A</span>, h et point <span className="font-mono">#F2803F</span>.
@@ -119,17 +181,19 @@ export default definePage({
         title="Logotype"
         intro="« hermez » en minuscules, Outfit 700, interlettrage −0,02 em. Dans les fichiers SVG il est vectorisé en chemins : aucune police à installer."
       >
-        <Example label="Proportions" className="flex flex-wrap items-center gap-x-8 gap-y-6">
-          <span className="flex items-center" style={{ gap: 16 }}>
-            <HermezMark style={{ width: 64, height: 64 }} />
-            <Wordmark className="text-[60px] leading-none" />
-          </span>
-          <ul className="space-y-1 text-sm text-muted-foreground">
-            <li>Symbole à gauche, haut ≈ 1,07 × la taille de police</li>
-            <li>Espace symbole / texte ≈ 0,27 × la taille de police</li>
-            <li>Par exemple : symbole 64 px, texte 60 px, espace 16 px</li>
-          </ul>
-        </Example>
+        <Grounds label="Proportions" className="flex justify-center">
+          {(dark) => (
+            <span className="flex items-center" style={{ gap: 16 }}>
+              <HermezMark dark={dark} style={{ width: 64, height: 64 }} />
+              <Wordmark dark={dark} className="text-[60px] leading-none" />
+            </span>
+          )}
+        </Grounds>
+        <ul className="space-y-1 text-sm text-muted-foreground">
+          <li>Symbole à gauche, haut ≈ 1,07 × la taille de police</li>
+          <li>Espace symbole / texte ≈ 0,27 × la taille de police</li>
+          <li>Par exemple : symbole 64 px, texte 60 px, espace 16 px</li>
+        </ul>
       </Section>
 
       <Section title="Couleurs et police" intro="Les tokens vivent dans styles.css ; cette page les relit.">
@@ -142,51 +206,51 @@ export default definePage({
       </Section>
 
       <Section title="Tailles" intro="Le symbole se met à l'échelle sans changer de proportions.">
-        <Example label="Symbole" className="flex flex-wrap items-end gap-8">
-          {[16, 32, 64, 128].map((size) => (
-            <figure key={size} className="flex flex-col items-center gap-2">
-              <img src={asset("hermez-symbol.svg")} alt="" width={size} height={size} />
-              <figcaption className="font-mono text-xs text-muted-foreground">{size} px</figcaption>
-            </figure>
-          ))}
-        </Example>
-        <Example label="Logo complet" className="flex flex-wrap items-end gap-8">
-          {[24, 32, 48, 64].map((height) => (
-            <figure key={height} className="flex flex-col items-center gap-2">
-              <img src={asset("hermez-logo.svg")} alt="" style={{ height }} />
-              <figcaption className="font-mono text-xs text-muted-foreground">{height} px de haut</figcaption>
-            </figure>
-          ))}
-        </Example>
+        <Grounds label="Symbole" className="flex flex-wrap items-end gap-8">
+          {(dark) =>
+            [16, 32, 64, 128].map((size) => (
+              <figure key={size} className="flex flex-col items-center gap-2">
+                <img src={version("symbol", dark)} alt="" width={size} height={size} />
+                <figcaption className="font-mono text-xs">{size} px</figcaption>
+              </figure>
+            ))
+          }
+        </Grounds>
+        <Grounds label="Logo complet" className="flex flex-wrap items-end gap-8">
+          {(dark) =>
+            [24, 32, 48, 64].map((height) => (
+              <figure key={height} className="flex flex-col items-center gap-2">
+                <img src={version("logo", dark)} alt="" style={{ height }} />
+                <figcaption className="font-mono text-xs">{height} px de haut</figcaption>
+              </figure>
+            ))
+          }
+        </Grounds>
       </Section>
 
       <Section
         title="Zone de protection"
         intro="Laisser libre, tout autour du symbole, au moins la largeur du point (14 sur 120 de la largeur du symbole)."
       >
-        <Example label="Zone de protection" className="flex justify-center">
+        <Ground label="Zone de protection" className="flex justify-center">
           {/* 14/120 de la largeur du symbole = le diamètre du point */}
           <div
             className="relative"
-            style={{ padding: (14 / 120) * 160, background: "var(--accent)", outline: "1px dashed var(--hermez-orange)" }}
+            style={{ padding: (14 / 120) * 160, background: "color-mix(in srgb, var(--hermez-orange) 12%, transparent)", outline: "1px dashed var(--hermez-orange)" }}
           >
             <img src={asset("hermez-symbol.svg")} alt="Symbole Hermez" width={160} height={160} />
           </div>
-        </Example>
+        </Ground>
       </Section>
 
       <Section title="Taille minimale">
         <div className="grid gap-3 sm:grid-cols-2">
-          <div className="rounded-xl border border-border bg-card p-4">
-            <img src={asset("hermez-symbol.svg")} alt="" width={16} height={16} />
-            <p className="mt-3 text-sm font-medium">Symbole : 16 px</p>
-            <p className="text-xs text-muted-foreground">Le favicon s'appuie sur cette taille.</p>
-          </div>
-          <div className="rounded-xl border border-border bg-card p-4">
-            <img src={asset("hermez-logo.svg")} alt="" style={{ height: 24 }} />
-            <p className="mt-3 text-sm font-medium">Logo complet : 24 px de haut</p>
-            <p className="text-xs text-muted-foreground">En dessous, n'afficher que le symbole.</p>
-          </div>
+          <Minimum title="Symbole : 16 px" note="Le favicon s'appuie sur cette taille.">
+            {(dark) => <img src={version("symbol", dark)} alt="" width={16} height={16} />}
+          </Minimum>
+          <Minimum title="Logo complet : 24 px de haut" note="En dessous, n'afficher que le symbole.">
+            {(dark) => <img src={version("logo", dark)} alt="" style={{ height: 24 }} />}
+          </Minimum>
         </div>
       </Section>
 
@@ -253,11 +317,15 @@ export default definePage({
 function LogoFont() {
   const stack = useCssVar("--typeface-logo")
   return (
-    <Example label="font-logo · logotype">
-      <Wordmark className="text-5xl" />
-      <p className="mt-2 font-mono text-xs text-muted-foreground">
-        {stack.split(",")[0]?.replace(/['"]/g, "") || "…"} · 700 · −0,02 em
-      </p>
-    </Example>
+    <Grounds label="font-logo">
+      {(dark) => (
+        <>
+          <Wordmark dark={dark} className="text-5xl" />
+          <p className="mt-2 font-mono text-xs">
+            {stack.split(",")[0]?.replace(/['"]/g, "") || "…"} · 700 · −0,02 em
+          </p>
+        </>
+      )}
+    </Grounds>
   )
 }

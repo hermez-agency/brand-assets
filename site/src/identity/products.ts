@@ -14,6 +14,8 @@ export interface Product {
   mark: { file: string; ratio: number }
   /** Glyphe en trait du symbole Hermez, plus petit qu'une mascotte à l'œil. */
   glyph?: true
+  /** Le logo est déjà une tuile : il sert d'icône tel quel, sans carré blanc ni bordure. */
+  tile?: true
   /** Orange Hermez, sauf un logo maison qui garde sa couleur de marque. */
   color: string
 }
@@ -21,7 +23,7 @@ export interface Product {
 export const orange = "#e8611a"
 
 export const products: Product[] = [
-  { slug: "ponos", name: "Ponos", tagline: "Write the ticket. It comes back done.", mark: { file: "ponos.svg", ratio: 1 }, color: orange },
+  { slug: "ponos", name: "Ponos", tagline: "Write the ticket. It comes back done.", mark: { file: "ponos.svg", ratio: 1 }, tile: true, color: orange },
   { slug: "leadz-ninja", name: "Leadz", tagline: "Find the leads the others don't see.", mark: { file: "leadzy.svg", ratio: 240 / 270 }, color: orange },
   { slug: "react-resource-view", name: "react-resource-view", tagline: "The back office of your REST API, generated from a declaration", mark: { file: "react-resource-view.svg", ratio: 1 }, glyph: true, color: orange },
   { slug: "react-data-form", name: "react-data-form", tagline: "Data-driven React forms", mark: { file: "react-data-form.svg", ratio: 1 }, glyph: true, color: orange },

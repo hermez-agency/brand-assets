@@ -40,7 +40,7 @@ Base commune aux blogs Hermez (portfolio, Ponos, React Resource View, Leadz) : S
 
 ## Génération des visuels
 
-Les visuels des produits refaits (Ponos, Leadz, react-resource-view, react-data-form, Whisper Desk, Opoil) sont dessinés en HTML et photographiés par Chrome sans tête : `cd site && pnpm visuals:build` (`site/scripts/build-visuals.ts`, mascottes et glyphes dans `site/scripts/visuals/`). Ajouter un produit, c'est ajouter une ligne à `products` (`site/src/identity/products.ts`, seule source, que les pages du site relisent aussi) et son SVG. Ponos fait exception : son icône est le logo A « Écran » (`logoPonos()`), sa mascotte à plat (`ponos.svg`) n'est pas dans les visuels. Les autres projets gardent leurs anciennes images, générées à la main avec `google/gemini-2.5-flash-image` via OpenRouter, en attendant leur ticket.
+Les visuels des produits refaits (Ponos, Leadz, react-resource-view, react-data-form, Whisper Desk, Opoil) sont dessinés en HTML et photographiés par Chrome sans tête : `cd site && pnpm visuals:build` (`site/scripts/build-visuals.ts`, mascottes et glyphes dans `site/scripts/visuals/`). Ajouter un produit, c'est ajouter une ligne à `products` (`site/src/identity/products.ts`, seule source, que les pages du site relisent aussi) et son SVG. Ponos fait exception : son logo (`ponos.svg`, copie de `docs/mascot/logo.svg` du dépôt `hermez-agency/ponos`) est déjà une tuile, il sert d'icône sans carré blanc ni bordure (`tile` dans `products.ts`). Les autres projets gardent leurs anciennes images, générées à la main avec `google/gemini-2.5-flash-image` via OpenRouter, en attendant leur ticket.
 
 ## Arborescence
 
@@ -67,6 +67,10 @@ Chaque projet a son propre dossier sous `projects/`, nommé exactement comme le 
 
 - Les produits sont signés Hermez (« A Hermez product »), jamais du nom de l'éditeur ni de l'ancienne agence : ce nom ne s'affiche que dans les mentions légales. `pnpm brand:check` (dans `site/`, lancé par la CI) bloque son retour ailleurs, et celui des anciens logos (section « Logos obsolètes » du README). Le dépôt est dans l'organisation `hermez-agency` : les URL des bannières et du site pointent vers `hermez-agency/brand-assets` et `hermez.dev/brand-assets/`.
 
+- La page « Logo Hermez » pose chaque exemple sur un fond fixe (`Ground`), clair ou sombre, avec la version du logo qui lui revient : jamais le logotype à l'encre sur `bg-card`, sombre par défaut. Ailleurs, `HermezMark` reçoit `dark` de `useDarkMode`.
+
 - Un projet qui a déjà son propre logo (ex. Opoil) **ne doit pas être remplacé** : on garde son logo maison et sa couleur de marque.
+
+- Le robot à goutte de Ponos (logo « Écran ») est obsolète depuis le 18/12/2026 : `pnpm brand:check` refuse ses anciens fichiers, par empreinte. Un logo remplacé s'ajoute à `legacyVisuals` (`site/scripts/check-legacy-brand.ts`).
 
 - « ticket-runner » est l'ancien nom de Ponos : ne plus l'écrire (le dossier est `projects/ponos`).
