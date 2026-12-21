@@ -1,0 +1,48 @@
+name: Rendu des composants
+
+# Mesure les composants du site dans Chrome, en sombre et en clair : séparateurs,
+# onglets, groupe de boutons, barre de défilement (`site/scripts/check-render.ts`).
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: site
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: site/pnpm-lock.yaml
+
+      - run: pnpm install --frozen-lockfile
+
+      - run: pnpm run build
+
+      # Le Chrome de l'image ubuntu-latest : rien à télécharger.
+      - run: pnpm run render:check
+        env:
+          CAPTURES: captures
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: captures
+          path: site/captures
+          if-no-files-found: ignore

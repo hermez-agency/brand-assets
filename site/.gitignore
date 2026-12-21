@@ -2,3 +2,4 @@ node_modules
 dist
 public/r
 public/hermez/tokens.json
+captures
