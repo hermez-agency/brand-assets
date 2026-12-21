@@ -4,15 +4,15 @@ import { ActionList } from "react-data-form"
 import {
   configurePorts,
   createAdminLayout,
-  parseLink,
   ResourceViewProvider,
   type ScopeInterface,
 } from "react-resource-view"
 import { fr } from "date-fns/locale"
 import { Github } from "lucide-react"
-import { menu, overviewResource, resources } from "./pages"
+import { menu, notFoundResource, overviewResource, resources } from "./pages"
 import { seedDemoData } from "./pages/resource-view"
 import { applyFrench } from "./lib/fr"
+import { readRoute } from "./lib/route"
 import { applyStoredTheme, ThemeToggle } from "./lib/theme"
 import { Logo, LogoCollapsed } from "./logo"
 import "./fonts"
@@ -65,17 +65,15 @@ const scope: ScopeInterface = {
   },
 }
 
-const params = parseLink(window.location.pathname + window.location.search)
+const params = readRoute(window.location.search, resources, {
+  home: overviewResource,
+  notFound: notFoundResource,
+})
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <ResourceViewProvider
-      viewResourceContextParams={{
-        resourceId: overviewResource["@id"] as string,
-        resourceAction: ActionList.list,
-        ...params,
-        scope: SCOPE,
-      }}
+      viewResourceContextParams={{ ...params, scope: SCOPE }}
       configuration={{
         scopes: { [SCOPE]: async () => scope },
         defaultScope: SCOPE,

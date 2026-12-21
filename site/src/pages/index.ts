@@ -6,6 +6,7 @@ import bloggingResource from "./guides/blogging"
 import illustrationsResource from "./guides/illustrations"
 import logoHermez from "./identity/logo-hermez"
 import landingResource from "./examples/landing"
+import notFoundResource from "./not-found"
 import overviewResource from "./overview"
 import registryResource from "./registry"
 import { adminResource, demoResources, listsResource } from "./resource-view"
@@ -38,8 +39,8 @@ export const pages = [
   ...exampleResources,
 ]
 
-/** Les ressources que le site sait afficher : les pages, plus celles que les démos montrent. */
-export const resources = [...pages, ...demoResources, ...viewDemoResources]
+/** Les ressources que le site sait afficher : les pages, celles que les démos montrent, la page introuvable. */
+export const resources = [...pages, ...demoResources, ...viewDemoResources, notFoundResource]
 
 export const menu: ScopeMenuEntry[] = [
   overviewResource,
@@ -52,4 +53,4 @@ export const menu: ScopeMenuEntry[] = [
   { name: "Exemples", icon: LayoutTemplate, items: exampleResources },
 ]
 
-export { overviewResource }
+export { notFoundResource, overviewResource }
