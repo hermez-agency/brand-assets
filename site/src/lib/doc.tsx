@@ -108,6 +108,8 @@ export function definePage({ id, name, icon, title, intro, view }: PageOptions) 
   return createViewResource(id, {
     name,
     icon,
+    // Une page se lit : rien à créer, la palette de commandes ne le propose pas.
+    permissions: { create: false, update: false, delete: false },
     components: {
       view: () => (
         <>

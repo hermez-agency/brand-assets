@@ -1,7 +1,7 @@
 import { Rows3 } from "lucide-react"
 import { createViewResource, layout, type Layout } from "react-resource-view"
 import { CodeBlock, definePage, Section } from "@/lib/doc"
-import { Demo, priorities, select, TicketCard, TICKETS, ticketStatuses, type Ticket } from "./resource-view"
+import { Demo, priorities, recordViews, select, TicketCard, TICKETS, ticketStatuses, type Ticket } from "./resource-view"
 
 /*
  * Les vues de base de Resource View, une par une, sur les mêmes tickets : ce
@@ -50,8 +50,7 @@ const view = (id: string, name: string, shown: Layout<Ticket, never>) =>
     titleField: "title",
     form,
     views: {
-      read: { open: "drawer" },
-      update: { open: "dialog" },
+      ...recordViews("un ticket", ` — ${name}`),
       list: {
         filters: { inputs: { title: { label: "Chercher un ticket" } } },
         layouts: [shown as never],

@@ -288,7 +288,17 @@ const local = (path: string) => {
   }
 }
 
-const views = { read: { open: "drawer" }, update: { open: "dialog" } } as const
+/**
+ * Les vues d'un enregistrement. Leurs titres sont déclarés : ceux que Resource
+ * View déduit du nom (« Create — Tickets ») sont en anglais.
+ */
+export const recordViews = (record: string, where = "") =>
+  ({
+    read: { open: "drawer" },
+    create: { title: `Créer ${record}${where}` },
+    update: { open: "dialog", title: `Modifier ${record}${where}` },
+    delete: { title: `Supprimer ${record}${where}` },
+  }) as const
 const table = layout.table({ label: "Tableau" })
 
 export const productsResource = createViewResource<CatalogProduct>("showcase_products", {
@@ -305,7 +315,7 @@ export const productsResource = createViewResource<CatalogProduct>("showcase_pro
     },
   },
   views: {
-    ...views,
+    ...recordViews("un produit"),
     list: {
       filters: { inputs: { name: { label: "Chercher un produit" } } },
       layouts: [layout.cards({ label: "Cartes", columns: 3, components: { row: ProductCard } }), table],
@@ -329,7 +339,7 @@ export const ticketsResource = createViewResource<Ticket>("showcase_tickets", {
     },
   },
   views: {
-    ...views,
+    ...recordViews("un ticket"),
     list: {
       filters: { inputs: { title: { label: "Chercher un ticket" } } },
       layouts: [
@@ -356,7 +366,7 @@ export const companiesResource = createViewResource<Company>("showcase_companies
     },
   },
   views: {
-    ...views,
+    ...recordViews("une entreprise"),
     list: {
       filters: { inputs: { name: { label: "Chercher une entreprise" } } },
       layouts: [layout.cards({ label: "Cartes", columns: 2, components: { row: CompanyCard } }), table],
