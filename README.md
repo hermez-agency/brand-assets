@@ -10,7 +10,7 @@ Un seul système visuel : celui du portfolio Hermez.
 
 - **Nom** : « Hermez » en anglais, « Hermez agency » quand il faut préciser
 - **Logo** : un h et son point dans un carré arrondi bordé d'orange (variante 4D « contour »), suivi de « hermez » en Outfit 700. Fichiers SVG (texte vectorisé), PNG, favicon et image de partage dans `site/public/hermez/`, publiés sur <https://hermez.dev/brand-assets/hermez/> (ex. `hermez-logo.svg`, `hermez-symbol.svg`) ; règles d'usage sur la page « Logo Hermez » du site. Couleurs : orange `#e8611a` (`#f2803f` sur fond sombre), encre `#18181b`, fond sombre `#141414`
-- **Visuels** : `projects/hermez/icon.png` (1024 × 1024) et `banner.png` (1536 × 672) reprennent le logo du portfolio, orange sur fond clair `#fafaf9`, sous-titre en gris pierre
+- **Visuels** : `projects/hermez/icon.png` (1024 × 1024) et `banner.png` (1536 × 672) reprennent le logo du portfolio, orange sur fond clair `#fafaf9`, sous-titre en gris `#57534e`
 - **LinkedIn** : `projects/hermez/linkedin-logo.png` (300 × 300, le symbole) et `linkedin-banner.png` (1128 × 191, le logo à droite, hors de la photo de la page) pour la page entreprise, et `linkedin-profile-banner.png` (1584 × 396, même gabarit) pour les profils personnels, générés par `pnpm visuals:build`
 - **Illustrations d'articles** : grammaire, palettes par marque, outil de rasterisation et galerie sur la page « Illustrations d'articles » du site ; skill pour Claude dans `skills/illustrations-article/SKILL.md`
 - **Fond du logo** : la version claire (`hermez-logo.svg`, `hermez-symbol.svg`) sur fond clair, la version `-dark` sur fond sombre. Un site qui a les deux thèmes change de version avec le thème (`<HermezMark dark />`)
@@ -41,11 +41,12 @@ les chemins permis sont dans `site/scripts/check-legacy-brand.ts`.
 La DA est celle du portfolio de l'agence (<https://hermez.dev>), reprise de `site/src/styles.css`, seule source des tokens :
 
 - **Logo Hermez** : le h et son point en carré arrondi bordé d'orange (variante 4D « contour »), « hermez » en Outfit 700
-- **Fond** : clair, « stone » — `#fafaf9` (page), `#ffffff` (cartes), bordures `#e7e5e4`. Le thème sombre est un second jeu de tokens, que le bouton clair/sombre du site active : fond `#0c0a09` (stone-950), cartes `#1c1917`, surfaces en retrait `#292524`, bordures translucides `#fafaf91c` (blanc pierre à 11 %), contour des champs `#44403c`, orange `#f2803f`. Barres de défilement fines, de la couleur des bordures, sur une piste transparente, dans les deux thèmes
-- **Orange Hermez** : `#e8611a` (logo et glyphes), `#e46212` (anneau de focus), `#bf4a02` sous un texte blanc ; encre `#18181b` / `#1c1917`, texte secondaire `#57534e`
+- **Thème « Orbite »** : des neutres froids bleutés, sombre par défaut. En sombre : fond `#05070d` (nuit) en léger dégradé, cartes `#0b1020` translucides, surfaces en retrait `#141b30`, bordures `#c8d7ff1f` (blanc bleuté à 12 %), contour des champs `#252e4b`. En clair, un second jeu de tokens, que le bouton clair/sombre du site active : fond `#f5f7fb`, cartes `#ffffff`, surfaces en retrait `#eceff6`, bordures `#dde2ee`. Barres de défilement fines, de la couleur des bordures, sur une piste transparente, dans les deux thèmes
+- **Orange Hermez** : `#e8611a` (logo et glyphes), `#f2803f` sur fond sombre (logo et actions), `#c2410c` sous un texte blanc en clair, `#ea6a1f` (anneau de focus en clair)
+- **Textes** : `#0b1020` et `#4a5370` (secondaire) en clair, `#e8ecf8` et `#8b93b0` en sombre ; encre du logo `#18181b`. Un texte a au moins 4,5 de contraste sur son fond
 - **Polices** : Space Grotesk pour les titres (600 sur le site, 700, sa graisse maximale, pour les noms des visuels ; Fontsource), Outfit 700 pour le logotype Hermez seul. Bricolage Grotesque, l'ancienne police des titres, est abandonnée : c'est la police par défaut des sites générés. Le texte courant prend la police du système sur le site ; les visuels, eux, composent le sous-titre en Space Grotesk 500 pour que le rendu ne dépende pas de la machine
-- **Arrondis** : base `0.75rem` ; carré d'icône à 22,5 % de rayon
-- **Fonds** : plats, `#fafaf9` sur les visuels comme sur le site — sans halo ni lueur de couleur, ni dégradé franc ni texture
+- **Arrondis** : base `0.375rem` (6 px), que tous les contrôles prennent tel quel (boutons de toutes tailles, champs, sélecteurs, groupes, onglets) ; carré d'icône à 22,5 % de rayon
+- **Fonds des visuels** : plats, `#fafaf9`, encre `#1c1917`, sous-titre `#57534e` — sans halo ni lueur de couleur, ni dégradé franc ni texture
 - **Identité produit** : chaque produit garde sa mascotte ou son logo et ne les change pas : l'appareil de Ponos (une coque orange, un écran LCD au visage en pixels, un voyant), le ninja Leadzy, le logo maison d'Opoil. Les autres ont un glyphe en gros trait arrondi, dans l'esprit du symbole Hermez
 - **Icône** : 1024 × 1024, carré à coins arrondis, fond blanc, bordure orange de 44 px, mascotte ou glyphe centré. Ponos fait exception : son logo est déjà une tuile orange, il sert d'icône tel quel, et passe de lui-même à son dessin simple à 32 px et moins
 - **Bannière** : 1536 × 672 — mascotte à gauche, nom du produit en Space Grotesk 700 (réduit jusqu'à tenir entier dans sa colonne, jamais coupé), sous-titre **en anglais**, signature « A Hermez product »
@@ -93,6 +94,10 @@ Tokens, composants shadcn et implémentation [Resource View](https://github.com/
 ```bash
 cd site && pnpm install && pnpm dev
 ```
+
+Un lien partagé montre `site/public/og.png` (1200 × 630, dessinée par `pnpm visuals:build`). C'est le même aperçu
+pour toutes les pages : elles passent par `?view=`, et GitHub Pages sert à un robot le même HTML quelle que soit
+la query string. Un aperçu par page demanderait un fichier HTML par page.
 
 ## Registry shadcn
 

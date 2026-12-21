@@ -48,16 +48,16 @@ function RegistryItem({ item }: { item: Item }) {
   const page = pageOf(item)
 
   return (
-    <li className="rounded-xl border border-border bg-card p-4">
+    <li className="min-w-0 rounded-xl border border-border bg-card p-4">
       <div className="flex flex-wrap items-center gap-2">
         <h3 className="text-base">{item.title}</h3>
         <Badge variant="outline" className="font-mono">{item.name}</Badge>
         <Badge variant="secondary" className="font-mono">{item.type}</Badge>
       </div>
       <p className="mt-1 text-sm text-muted-foreground">{item.description}</p>
-      <pre className="mt-3 overflow-x-auto rounded-md bg-muted/60 px-3 py-2 font-mono text-xs">
-        <code>{installCommand(item.name)}</code>
-      </pre>
+      <div className="mt-3">
+        <CodeBlock compact>{installCommand(item.name)}</CodeBlock>
+      </div>
       {page && (
         <Link
           to={generateLinkByResource({ resource: page, resourceAction: ActionList.read })}

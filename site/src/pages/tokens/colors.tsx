@@ -6,7 +6,7 @@ const groups: { title: string; intro: string; tokens: [string, string][] }[] = [
     title: "Surfaces",
     intro: "Le fond de la page et les plans posés dessus.",
     tokens: [
-      ["background", "Fond de page — stone-50, stone-950 en sombre"],
+      ["background", "Fond de page — blanc bleuté, nuit en sombre"],
       ["card", "Cartes, tableaux, panneaux"],
       ["popover", "Menus, fenêtres flottantes"],
       ["muted", "Zones en retrait"],
@@ -19,7 +19,7 @@ const groups: { title: string; intro: string; tokens: [string, string][] }[] = [
     intro: "Une valeur par rôle, jamais une couleur ad hoc.",
     tokens: [
       ["foreground", "Texte courant"],
-      ["muted-foreground", "Sous-titres, légendes, gris pierre"],
+      ["muted-foreground", "Sous-titres, légendes, gris bleuté"],
       ["card-foreground", "Texte sur une carte"],
       ["primary-foreground", "Texte sur la couleur primaire"],
     ],
@@ -38,7 +38,7 @@ const groups: { title: string; intro: string; tokens: [string, string][] }[] = [
   },
   {
     title: "Contours",
-    intro: "Des traits fins. En sombre, la bordure est un blanc pierre translucide : elle se voit sur le fond comme sur une carte. Les barres de défilement en prennent la couleur.",
+    intro: "Des traits fins. En sombre, la bordure est un blanc bleuté translucide : elle se voit sur le fond comme sur une carte. Les barres de défilement en prennent la couleur.",
     tokens: [
       ["border", "Séparateurs et bordures"],
       ["input", "Bordure des champs"],

@@ -4,8 +4,8 @@
  * `scripts/illustrations.ts` et la skill la relisent ici. Pas d'import : le
  * fichier se charge aussi bien par Vite que par Node (`node scripts/…ts`).
  *
- * Les orange et les gris viennent de `styles.css` (orange `#e8611a`, `#f2803f`
- * sur sombre, pierre `stone`). Les rôles sont les mêmes pour toutes les
+ * Les orange viennent de `styles.css` (`#e8611a`, `#f2803f` sur sombre) ; les
+ * gris sont propres aux illustrations. Les rôles sont les mêmes pour toutes les
  * marques : seule la valeur change.
  */
 
