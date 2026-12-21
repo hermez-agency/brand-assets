@@ -14,14 +14,14 @@
  * produit est donc du vrai texte, juste et entier, et la page le réduit
  * jusqu'à ce qu'il tienne dans sa colonne. Les mascottes sont celles des
  * produits, recopiées telles quelles et jamais redessinées :
- * - `ponos.svg` : la mascotte à plat de `ponos-robot.js` (the-ponos.app), état idle, en clair ;
+ * - `ponos.svg` : `docs/mascot/logo.svg` de hermez-agency/ponos, l'appareil à écran LCD ;
  * - `leadzy.svg` : `<Leadzy state="repos">` de leadz-ninja, rendu en SVG ;
  * - `opoil.svg` : `pwa/public/logo/opoil-mark.svg` d'opoil, logo maison.
  * Les trois autres glyphes reprennent le trait du symbole Hermez.
  *
- * Ponos a un logo à part, le logo A « Écran » (`logoPonos()`) : c'est son
- * `icon.svg`, ses favicons et la marque de sa bannière et de sa card. La
- * mascotte ne sert qu'aux états de la page du produit.
+ * Le logo de Ponos est déjà une tuile orange (`tile` dans `products.ts`) : il
+ * est son icône à lui seul, sans carré blanc ni bordure. Son SVG porte aussi
+ * le dessin simple, affiché à 32 px et moins (`favicon-32.png`).
  *
  * `CHROME` remplace le binaire (`google-chrome` par défaut).
  */
@@ -30,7 +30,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "nod
 import { tmpdir } from "node:os"
 import { join } from "node:path"
 import { fileURLToPath, pathToFileURL } from "node:url"
-import { orange, products, type Product } from "../src/identity/products.ts"
+import { products, type Product } from "../src/identity/products.ts"
 
 const root = new URL("../", import.meta.url)
 const repo = new URL("../../", import.meta.url)
@@ -54,19 +54,21 @@ const css = `
 /** Taille de la mascotte ou du glyphe dans la tuile 1024 × 1024. */
 function iconBox(p: Product): { w: number; h: number } {
   if (p.mark.ratio < 1) return { h: 760, w: 760 * p.mark.ratio }
-  const w = p.mark.file === "opoil.svg" ? 560 : p.slug === "ponos" ? 840 : 520
+  const w = p.mark.file === "opoil.svg" ? 560 : 520
   return { w, h: w / p.mark.ratio }
 }
 
-/** Logo A « Écran » de Ponos, dans le cadre 1024 des autres icônes (les 120 du dessin d'origine réduits au cadre 980). */
-function logoPonos(): string {
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024"><rect x="22" y="22" width="980" height="980" rx="208" fill="#fff" stroke="${orange}" stroke-width="44"/><g transform="translate(-13 -13) scale(8.75)"><path d="M60 20C67 27 69 32 66 36C64 39 56 39 54 36C51 32 53 27 60 20Z" fill="${orange}"/><rect x="28" y="44" width="64" height="50" rx="16" fill="#1c1917"/><circle cx="48" cy="69" r="7" fill="#FFE1CC"/><circle cx="72" cy="69" r="7" fill="#FFE1CC"/></g></svg>\n`
-}
+/** Côté de la grille du logo de Ponos et marge autour de sa coque : l'icône la cadre au ras, comme les autres tuiles. */
+const tileGrid = { size: 120, margin: 4 }
 
 /** Même tuile que `icon.png`, en vectoriel : la mascotte est incrustée telle quelle. */
 function iconSvg(p: Product): string {
-  if (p.slug === "ponos") return logoPonos()
   const mark = readFileSync(path(new URL(`scripts/visuals/${p.mark.file}`, root)), "utf8").trim()
+  if (p.tile) {
+    const { size, margin } = tileGrid
+    const side = size - 2 * margin
+    return `${mark.replace(`viewBox="0 0 ${size} ${size}"`, `viewBox="${margin} ${margin} ${side} ${side}" width="1024" height="1024"`)}\n`
+  }
   const { w, h } = iconBox(p)
   const place = `x="${(1024 - w) / 2}" y="${(1024 - h) / 2}" width="${w}" height="${h}"`
   const nested = mark.replace(/^<svg\b[^>]*>/, (root) => `<svg ${place}${root.slice(4).replace(/ (width|height)="[^"]*"/g, "")}`)
@@ -93,7 +95,7 @@ function banner(p: Product, width: number, height: number, pad: number, markHeig
     .sign img { width: ${Math.round(height * 0.06)}px; height: ${Math.round(height * 0.06)}px; }
   </style>
   <div class="frame">
-    <div class="mark"><img src="${p.slug === "ponos" ? pathToFileURL(path(new URL("projects/ponos/icon.svg", repo))).href : markUrl(p.mark.file)}" alt=""></div>
+    <div class="mark"><img src="${markUrl(p.mark.file)}" alt=""></div>
     <div class="text">
       <div class="name" id="name">${p.name}</div>
       <p class="tagline">${p.tagline}</p>

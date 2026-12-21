@@ -13,6 +13,7 @@ import {
 } from "lucide-react"
 import { definePage } from "@/lib/doc"
 import { HermezMark } from "@/identity/hermez-mark"
+import { useDarkMode } from "@/lib/theme"
 import { Badge } from "@/ui/badge"
 import { Button } from "@/ui/button"
 import { Input } from "@/ui/input"
@@ -168,6 +169,8 @@ function ProductShot() {
 }
 
 function Landing() {
+  const [dark] = useDarkMode()
+
   return (
     <div className="@container overflow-hidden rounded-xl border border-border bg-background shadow-md">
       {/* La barre du navigateur, pour lire la page comme un site à part entière */}
@@ -330,7 +333,7 @@ function Landing() {
       {/* Pied de page */}
       <footer className="flex flex-col gap-4 border-t border-border px-6 py-8 text-sm text-muted-foreground @2xl:flex-row @2xl:items-center @2xl:justify-between @3xl:px-12">
         <span className="flex items-center gap-2">
-          <HermezMark className="size-5" />A Hermez product
+          <HermezMark dark={dark} className="size-5" />A Hermez product
         </span>
         <span className="flex gap-5">
           <span>Mentions légales</span>

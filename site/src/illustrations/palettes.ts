@@ -50,7 +50,7 @@ export const brands: Brand[] = [
     id: "ponos",
     name: "Ponos",
     defaultTheme: "dark",
-    note: "L'orange sur l'écran sombre du logo « Écran ». Le thème sombre est celui de la marque.",
+    note: "L'orange de la coque de l'appareil, sur un écran sombre. Le thème sombre est celui de la marque.",
     themes: {
       light: { bg: "#f5f2ef", surface: "#e9e4df", line: "#cdc6bf", ink: "#1c1917", mute: "#9a928a", accent: "#e8611a", soft: "#f8d5bf" },
       dark: { bg: "#17140f", surface: "#26211c", line: "#413a33", ink: "#f5f2ef", mute: "#7d746a", accent: "#f2803f", soft: "#4a2a16" },

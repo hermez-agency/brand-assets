@@ -13,6 +13,7 @@ Un seul système visuel : celui du portfolio Hermez.
 - **Visuels** : `projects/hermez/icon.png` (1024 × 1024) et `banner.png` (1536 × 672) reprennent le logo du portfolio, orange sur fond clair `#fafaf9`, sous-titre en gris pierre
 - **LinkedIn** : `projects/hermez/linkedin-logo.png` (300 × 300, le symbole) et `linkedin-banner.png` (1128 × 191, le logo à droite, hors de la photo de la page) pour la page entreprise, et `linkedin-profile-banner.png` (1584 × 396, même gabarit) pour les profils personnels, générés par `pnpm visuals:build`
 - **Illustrations d'articles** : grammaire, palettes par marque, outil de rasterisation et galerie sur la page « Illustrations d'articles » du site ; skill pour Claude dans `skills/illustrations-article/SKILL.md`
+- **Fond du logo** : la version claire (`hermez-logo.svg`, `hermez-symbol.svg`) sur fond clair, la version `-dark` sur fond sombre. Un site qui a les deux thèmes change de version avec le thème (`<HermezMark dark />`)
 - **Signature** : en pied de page de chaque produit, en texte et en anglais :
 
   ```
@@ -26,6 +27,8 @@ Un seul système visuel : celui du portfolio Hermez.
 
 Le « C » de l'ancienne agence et le H à trois plumes d'aile sur fond bleu nuit
 (ancien `projects/hermez/icon.png`, supprimé) ne sont plus le logo actuel : ne plus les reprendre.
+Le robot à goutte de Ponos (logo « Écran », un écran sombre à deux yeux sous une flamme, et sa
+mascotte à plat) est remplacé depuis le 18/12/2026 par l'appareil à écran LCD.
 Le nom de l'éditeur ne s'écrit que dans les mentions légales.
 
 La CI y veille (`.github/workflows/brand-guard.yml`) : `cd site && pnpm brand:check` échoue
@@ -43,8 +46,8 @@ La DA est celle du portfolio de l'agence (<https://hermez.dev>), reprise de `sit
 - **Polices** : Space Grotesk pour les titres (600 sur le site, 700, sa graisse maximale, pour les noms des visuels ; Fontsource), Outfit 700 pour le logotype Hermez seul. Bricolage Grotesque, l'ancienne police des titres, est abandonnée : c'est la police par défaut des sites générés. Le texte courant prend la police du système sur le site ; les visuels, eux, composent le sous-titre en Space Grotesk 500 pour que le rendu ne dépende pas de la machine
 - **Arrondis** : base `0.75rem` ; carré d'icône à 22,5 % de rayon
 - **Fonds** : plats, `#fafaf9` sur les visuels comme sur le site — sans halo ni lueur de couleur, ni dégradé franc ni texture
-- **Identité produit** : chaque produit garde sa mascotte ou son logo et ne les change pas : le logo « Écran » de Ponos (un écran sombre à deux yeux sous une flamme, dans le cadre du symbole Hermez) et sa mascotte à plat, en trois formes et deux oranges, le ninja Leadzy, le logo maison d'Opoil. Les autres ont un glyphe en gros trait arrondi, dans l'esprit du symbole Hermez
-- **Icône** : 1024 × 1024, carré à coins arrondis, fond blanc, bordure orange de 44 px, mascotte ou glyphe centré
+- **Identité produit** : chaque produit garde sa mascotte ou son logo et ne les change pas : l'appareil de Ponos (une coque orange, un écran LCD au visage en pixels, un voyant), le ninja Leadzy, le logo maison d'Opoil. Les autres ont un glyphe en gros trait arrondi, dans l'esprit du symbole Hermez
+- **Icône** : 1024 × 1024, carré à coins arrondis, fond blanc, bordure orange de 44 px, mascotte ou glyphe centré. Ponos fait exception : son logo est déjà une tuile orange, il sert d'icône tel quel, et passe de lui-même à son dessin simple à 32 px et moins
 - **Bannière** : 1536 × 672 — mascotte à gauche, nom du produit en Space Grotesk 700 (réduit jusqu'à tenir entier dans sa colonne, jamais coupé), sous-titre **en anglais**, signature « A Hermez product »
 - **Card** : `card.png`, 1280 × 600 (32:15, le cadre des cards du portfolio), même mise en page avec des marges plus larges pour qu'un recadrage ne morde pas le texte
 - **Image Open Graph** : `og.png`, 1200 × 630 (1,91:1, le ratio des aperçus de liens LinkedIn, X et Slack, qui ne la recadrent donc pas), même mise en page ; marges de 110 px, nom réduit jusqu'à tenir entier et signature « A Hermez product » dans la zone sûre centrale
@@ -57,7 +60,7 @@ Refaits dans cette DA (aperçu : [`previews/products.png`](previews/products.png
 
 | Dossier | Produit | Site | Mascotte / logo | Couleur |
 | --- | --- | --- | --- | --- |
-| `ponos` | Ponos — « Write the ticket. It comes back done. » (« Écrivez le ticket, il revient fait. ») | <https://the-ponos.app> | logo « Écran » et mascotte à plat | orange |
+| `ponos` | Ponos — « Write the ticket. It comes back done. » (« Écrivez le ticket, il revient fait. ») | <https://the-ponos.app> | appareil à écran LCD (dépôt `hermez-agency/ponos` : `docs/mascot/logo.svg`) | orange |
 | `leadz-ninja` | Leadz | <https://leadz.ninja> | ninja Leadzy | orange |
 | `react-resource-view` | react-resource-view | <https://hermez.dev/react-resource-view> | glyphe | orange |
 | `react-data-form` | react-data-form | <https://hermez.dev/react-data-form> | glyphe | orange |
@@ -66,7 +69,7 @@ Refaits dans cette DA (aperçu : [`previews/products.png`](previews/products.png
 
 Déjà dans la DA du portfolio, par un autre ticket : `hermez` et `hermez.dev` (logo Hermez, orange sur fond clair).
 
-La mascotte de Ponos (état idle), celle de Leadzy et le logo d'Opoil sont recopiés de leurs dépôts dans `site/scripts/visuals/`, jamais redessinés. `ticket-runner` est le nom d'avant Ponos : le dossier a disparu.
+Le logo de Ponos, la mascotte Leadzy et le logo d'Opoil sont recopiés de leurs dépôts dans `site/scripts/visuals/`, jamais redessinés. `ticket-runner` est le nom d'avant Ponos : le dossier a disparu.
 
 Pas encore repris dans la DA Hermez (ancien système : fond slate-900, glyphe Lucide sky `#38bdf8`), à refaire par un ticket à part :
 
