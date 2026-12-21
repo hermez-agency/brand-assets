@@ -7,7 +7,7 @@
       "name": "hermez",
       "type": "registry:style",
       "title": "Hermez",
-      "description": "Le style Hermez : thème, polices (Space Grotesk, Outfit), règles de base (corps, titres), apparence du gabarit d'administration et, en sombre, fond de nuit et verre des cartes. À installer en premier.",
+      "description": "Le style Hermez : thème, polices (Space Grotesk, Outfit), règles de base (corps, titres), variantes d'orientation des composants, apparence du gabarit d'administration et, en sombre, fond de nuit et verre des cartes. À installer en premier.",
       "registryDependencies": [
         "hermez-theme",
         "cn"

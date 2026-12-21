@@ -159,7 +159,7 @@ registry ne l'en empêche.
 
 | Item | Type | Contenu |
 | --- | --- | --- |
-| `hermez` | `registry:style` | Le thème, Space Grotesk et Outfit (Fontsource), les règles de base (corps, titres, barres de défilement), l'apparence du gabarit d'administration et, en sombre, le fond de nuit et le verre des cartes |
+| `hermez` | `registry:style` | Le thème, Space Grotesk et Outfit (Fontsource), les règles de base (corps, titres, barres de défilement), les variantes `data-horizontal:` et `data-vertical:` des composants, l'apparence du gabarit d'administration et, en sombre, le fond de nuit et le verre des cartes |
 | `hermez-theme` | `registry:theme` | Les tokens : couleurs, palette de données, couleurs du logo, typographie, rayons, ombres, mouvement |
 | `hermez-sky` | `registry:file` | Le ciel « Orbite », à la demande : quatre halos ronds discrets (violet, rose, sarcelle, braise orange) sur le fond de nuit, en sombre, que le défilement déplace en parallaxe sur deux plans, sans script. Une feuille (`src/styles/hermez-sky.css`) à importer après le style ; pour une vitrine ou une doc, pas pour une application de travail |
 | `hermez-logo` | `registry:component` | `HermezMark` (le symbole en React) et les SVG du logo dans `public/hermez/` |

@@ -6,6 +6,23 @@
    haut la pose ou l'ôte (`src/lib/theme.tsx`). */
 @custom-variant dark (&:is(.dark *));
 
+/* Base UI dit l'orientation par `data-orientation="horizontal"`, pas par un attribut
+   `data-horizontal` : sans ces deux variantes, les classes `data-horizontal:` et
+   `data-vertical:` des composants ne visent rien (séparateurs invisibles, contenu des
+   onglets à côté de leur liste). Mêmes définitions que `shadcn/tailwind.css`. Elles
+   partent dans le registry avec le style. */
+@custom-variant data-horizontal {
+  &:where([data-orientation="horizontal"]) {
+    @slot;
+  }
+}
+
+@custom-variant data-vertical {
+  &:where([data-orientation="vertical"]) {
+    @slot;
+  }
+}
+
 /*
  * Les tokens du design system. Une seule source : ce fichier. Les pages du site
  * relisent ces variables dans le navigateur, elles ne les recopient pas.
