@@ -7,7 +7,8 @@
  * plus la planche `../previews/products.png`. Pour Hermez, les visuels de la
  * page LinkedIn dans `../projects/hermez/` : `linkedin-logo.png` (300 × 300) et
  * `linkedin-banner.png` (1128 × 191), plus `linkedin-profile-banner.png`
- * (1584 × 396) pour les profils personnels, même gabarit agrandi.
+ * (1584 × 396) pour les profils personnels, même gabarit agrandi. Pour ce
+ * site, son image Open Graph, `public/og.png` (1200 × 630).
  *
  * Chaque visuel est une page HTML (polices Fontsource du site, mascotte ou
  * glyphe de `scripts/visuals/`) que Chrome sans tête photographie : le nom du
@@ -141,6 +142,25 @@ const linkedinBanner = () => linkedinTemplate(linkedinBannerFormat)
 const linkedinProfileBannerFormat: LinkedinFormat = { width: 1584, height: 396, pad: 110, logo: 92, gap: 14, tagline: 31 }
 const linkedinProfileBanner = () => linkedinTemplate(linkedinProfileBannerFormat)
 
+/** L'image Open Graph de ce site : le gabarit des produits, avec le symbole Hermez. */
+function siteOg(): string {
+  return `<style>${css}
+    .frame { width: 1200px; height: 630px; padding: 110px; display: flex; align-items: center; gap: 72px; background: #fafaf9; }
+    .mark { flex: none; width: 240px; height: 240px; }
+    .name { white-space: nowrap; font-weight: 700; font-size: 100px; line-height: 1.05; letter-spacing: -0.02em; }
+    .tagline { margin-top: 19px; font-size: 37px; font-weight: 500; line-height: 1.25; color: #57534e; }
+    .sign { margin-top: 44px; font-size: 25px; font-weight: 600; color: #78716c; }
+  </style>
+  <div class="frame">
+    <img class="mark" src="${symbol}" alt="">
+    <div>
+      <div class="name">Brand Assets</div>
+      <p class="tagline">The Hermez design system: tokens, components and logos.</p>
+      <p class="sign">A Hermez product</p>
+    </div>
+  </div>`
+}
+
 function sheet(): string {
   const cells = products.map((p) => {
     const dir = pathToFileURL(path(new URL(`projects/${p.slug}/`, repo))).href
@@ -219,6 +239,8 @@ try {
   shoot(linkedinBanner(), join(hermez, "linkedin-banner.png"), linkedinBannerFormat.width, linkedinBannerFormat.height, work)
   shoot(linkedinProfileBanner(), join(hermez, "linkedin-profile-banner.png"), linkedinProfileBannerFormat.width, linkedinProfileBannerFormat.height, work)
   console.log("hermez: linkedin-logo, linkedin-banner, linkedin-profile-banner")
+  shoot(siteOg(), path(new URL("public/og.png", root)), 1200, 630, work)
+  console.log("site: og")
   mkdirSync(path(new URL("previews/", repo)), { recursive: true })
   shoot(sheet(), path(new URL("previews/products.png", repo)), 2400, 3340, work)
   console.log("previews/products.png")

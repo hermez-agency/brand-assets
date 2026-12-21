@@ -64,6 +64,9 @@ interface ComponentPage {
 
 const row = "flex flex-wrap items-center gap-3"
 
+// Le libellé de chaque valeur : le sélecteur l'affiche dans sa liste et une fois fermé.
+const layouts = { list: "Tableau", cards: "Cartes", board: "Tableau kanban" }
+
 const chartData = [
   { month: "Jan", web: 186, mobile: 80 },
   { month: "Fév", web: 305, mobile: 200 },
@@ -85,7 +88,7 @@ const pages: ComponentPage[] = [
     name: "Bouton",
     icon: MousePointerClick,
     file: "button",
-    intro: "L'action. Un rayon par taille (6 px en xs et sm, 8 px en default et lg), et une variante qui dit le poids : pleine pour l'action principale, discrète pour le reste.",
+    intro: "L'action. Le même rayon à toutes les tailles, celui de tous les contrôles, et une variante qui dit le poids : pleine pour l'action principale, discrète pour le reste.",
     demos: [
       {
         label: "Variantes",
@@ -215,6 +218,10 @@ const pages: ComponentPage[] = [
               <Checkbox id="chk-3" disabled />
               <Label htmlFor="chk-3">Désactivée</Label>
             </div>
+            <div className="flex items-center gap-2">
+              <Checkbox id="chk-4" disabled defaultChecked />
+              <Label htmlFor="chk-4">Désactivée, cochée</Label>
+            </div>
           </div>
         ),
       },
@@ -239,7 +246,7 @@ const pages: ComponentPage[] = [
                 <DialogTitle>Renommer le projet</DialogTitle>
                 <DialogDescription>Le nom apparaît sur la bannière.</DialogDescription>
               </DialogHeader>
-              <Input defaultValue="trader-ia" />
+              <Input aria-label="Nom du projet" defaultValue="trader-ia" />
               <DialogFooter>
                 <Button>Enregistrer</Button>
               </DialogFooter>
@@ -277,7 +284,7 @@ const pages: ComponentPage[] = [
               </AlertDialogHeader>
               <AlertDialogFooter>
                 <AlertDialogCancel>Annuler</AlertDialogCancel>
-                <AlertDialogAction>Supprimer</AlertDialogAction>
+                <AlertDialogAction variant="destructive">Supprimer</AlertDialogAction>
               </AlertDialogFooter>
             </AlertDialogContent>
           </AlertDialog>
@@ -292,7 +299,7 @@ const pages: ComponentPage[] = [
     </AlertDialogHeader>
     <AlertDialogFooter>
       <AlertDialogCancel>Annuler</AlertDialogCancel>
-      <AlertDialogAction>Supprimer</AlertDialogAction>
+      <AlertDialogAction variant="destructive">Supprimer</AlertDialogAction>
     </AlertDialogFooter>
   </AlertDialogContent>
 </AlertDialog>`,
@@ -342,15 +349,15 @@ const pages: ComponentPage[] = [
         label: "États",
         node: (
           <div className="grid max-w-sm gap-3">
-            <Input placeholder="Placeholder" />
-            <Input defaultValue="Valeur saisie" />
-            <Input disabled defaultValue="Désactivé" />
-            <Input aria-invalid defaultValue="Invalide" />
+            <Input aria-label="Champ vide" placeholder="Placeholder" />
+            <Input aria-label="Champ rempli" defaultValue="Valeur saisie" />
+            <Input aria-label="Champ désactivé" disabled defaultValue="Désactivé" />
+            <Input aria-label="Champ en erreur" aria-invalid defaultValue="Invalide" />
           </div>
         ),
       },
     ],
-    usage: `<Input placeholder="Rechercher" />`,
+    usage: `<Input aria-label="Rechercher" placeholder="Rechercher" />`,
   },
   {
     id: "label",
@@ -430,26 +437,31 @@ const pages: ComponentPage[] = [
       {
         label: "Sélecteur",
         node: (
-          <Select defaultValue="list">
-            <SelectTrigger className="w-48">
+          <Select items={layouts} defaultValue="list">
+            <SelectTrigger className="w-48" aria-label="Disposition">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
               <SelectGroup>
                 <SelectLabel>Disposition</SelectLabel>
-                <SelectItem value="list">Tableau</SelectItem>
-                <SelectItem value="cards">Cartes</SelectItem>
-                <SelectItem value="board">Tableau kanban</SelectItem>
+                {Object.entries(layouts).map(([value, label]) => (
+                  <SelectItem key={value} value={value}>{label}</SelectItem>
+                ))}
               </SelectGroup>
             </SelectContent>
           </Select>
         ),
       },
     ],
-    usage: `<Select defaultValue="list">
-  <SelectTrigger><SelectValue /></SelectTrigger>
+    usage: `// items donne le libellé à afficher : sans lui, le champ montre la valeur (« list »).
+const layouts = { list: "Tableau", cards: "Cartes" }
+
+<Select items={layouts} defaultValue="list">
+  <SelectTrigger aria-label="Disposition"><SelectValue /></SelectTrigger>
   <SelectContent>
-    <SelectItem value="list">Tableau</SelectItem>
+    {Object.entries(layouts).map(([value, label]) => (
+      <SelectItem key={value} value={value}>{label}</SelectItem>
+    ))}
   </SelectContent>
 </Select>`,
   },

@@ -1,7 +1,7 @@
 name: Rendu des composants
 
 # Mesure les composants du site dans Chrome, en sombre et en clair : séparateurs,
-# onglets, groupe de boutons, barre de défilement (`site/scripts/check-render.ts`).
+# onglets, groupe de boutons, barre de défilement, rayon des contrôles (`site/scripts/check-render.ts`).
 on:
   push:
     branches: [main]

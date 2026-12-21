@@ -101,7 +101,7 @@ export default definePage({
         <Example label="Exemple">
           <h3 className="text-2xl font-semibold tracking-tight">Titre de section</h3>
           <p className="mt-2 max-w-xl text-lg text-muted-foreground">
-            Le chapeau en gris pierre annonce ce qui suit.
+            Le chapeau en gris bleuté annonce ce qui suit.
           </p>
           <p className="mt-4 max-w-xl text-sm leading-relaxed">
             Le texte courant reste lisible : quatorze pixels, interligne généreux, une

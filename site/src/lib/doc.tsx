@@ -1,5 +1,7 @@
-import { useEffect, useState, type ReactNode } from "react"
+import { useEffect, useRef, useState, type ReactNode } from "react"
 import { createViewResource, type IconType } from "react-resource-view"
+import { CopyButton } from "@/ui/chat-markdown"
+import { cn } from "@/ui/cn"
 import { useDarkMode } from "./theme"
 
 /** Le titre d'une page : un h1 et son chapeau. */
@@ -31,11 +33,23 @@ export function Section({
   )
 }
 
-export function CodeBlock({ children }: { children: string }) {
+/** Une commande ou un exemple de code. Le bouton « Copier » reste à côté : le code défile sans passer dessous. */
+export function CodeBlock({ children, compact = false }: { children: string; compact?: boolean }) {
   return (
-    <pre className="overflow-x-auto rounded-lg border border-border bg-muted/60 p-4 font-mono text-sm leading-relaxed">
-      <code>{children}</code>
-    </pre>
+    <div className={cn("flex items-start bg-muted/60", compact ? "rounded-md" : "rounded-lg border border-border")}>
+      <pre
+        tabIndex={0}
+        className={cn(
+          "min-w-0 flex-1 overflow-x-auto rounded-[inherit] font-mono outline-none focus-visible:ring-3 focus-visible:ring-ring/30",
+          compact ? "px-3 py-2 text-xs" : "p-4 text-sm leading-relaxed"
+        )}
+      >
+        <code>{children}</code>
+      </pre>
+      <div className={cn("shrink-0", compact ? "p-1" : "p-4 pl-2")}>
+        <CopyButton text={children} />
+      </div>
+    </div>
   )
 }
 
@@ -87,6 +101,26 @@ export function useCssVar(name: string): string {
   }, [name, dark])
 
   return value
+}
+
+/** Un élément et, dessous, le rayon que le navigateur lui donne : mesuré, jamais recopié. `target` vise un descendant. */
+export function MeasuredRadius({ children, target = ":scope > *" }: { children: ReactNode; target?: string }) {
+  const ref = useRef<HTMLDivElement>(null)
+  const [value, setValue] = useState("")
+
+  useEffect(() => {
+    const element = ref.current?.querySelector(target)
+    if (!element) return
+    const radius = parseFloat(getComputedStyle(element).borderTopLeftRadius)
+    setValue(`${radius.toLocaleString("fr-FR", { maximumFractionDigits: 1 })} px`)
+  }, [target])
+
+  return (
+    <div>
+      <div ref={ref}>{children}</div>
+      <p className="mt-2 font-mono text-xs text-muted-foreground">{value || "…"}</p>
+    </div>
+  )
 }
 
 export interface PageOptions {

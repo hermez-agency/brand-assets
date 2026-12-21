@@ -60,7 +60,8 @@
   --hermez-ink: #18181b;
   --hermez-dark: #141414;
 
-  /* Rayon de base, les autres en dérivent : serré, précis */
+  /* Rayon de base, les autres en dérivent : serré, précis. Les contrôles (boutons,
+     champs, sélecteurs, groupes, onglets) le prennent tel quel : `rounded-lg`. */
   --radius: 0.375rem;
 
   /* Couleurs sémantiques (thème shadcn) */
@@ -78,7 +79,7 @@
   --muted-foreground: #4a5370;
   --accent: #fff1e8;
   --accent-foreground: #0b1020;
-  --destructive: #d42a3a;
+  --destructive: #b81f2f;
   --destructive-foreground: #ffffff;
   --success: #2f7a5b;
   --success-foreground: #ffffff;
@@ -86,7 +87,7 @@
   --info-foreground: #ffffff;
   --glory: #5b4a9a;
   --glory-foreground: #ffffff;
-  --warning: #b45309;
+  --warning: #a34a08;
   --border: #dde2ee;
   --input: #c9d0e0;
   --ring: #ea6a1f;
@@ -271,12 +272,13 @@
  * du haut, c'est le faire ici : les sites qui reprennent le style suivent.
  *
  * L'entrée active : un aplat d'orange de cette taille écrase le menu, et
- * l'orange y paraît délavé sur un fond sombre. Un fond à peine teinté, le
- * libellé et l'icône en orange, un filet. Vaut aussi pour le menu replié en
+ * l'orange y paraît délavé sur un fond sombre. Un fond à peine teinté (plus
+ * soutenu, le libellé passe sous 4,5 de contraste en clair), le libellé et
+ * l'icône en orange, un filet. Vaut aussi pour le menu replié en
  * icônes.
  */
 [data-slot="sidebar-menu"] :is(a, button)[data-active] {
-  background-color: color-mix(in oklab, var(--primary) 12%, transparent);
+  background-color: color-mix(in oklab, var(--primary) 8%, transparent);
   color: var(--primary);
   box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--primary) 22%, transparent);
 }

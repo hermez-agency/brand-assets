@@ -3,7 +3,8 @@
  * construit (`dist`, donc après `pnpm build`), en sombre et en clair, à 1280 et
  * à 375 px, et mesure ce qu'un défaut de CSS fait disparaître sans rien casser
  * d'autre : l'épaisseur des séparateurs, la place du contenu des onglets, le
- * trait de la variante « ligne », la barre de défilement.
+ * trait de la variante « ligne », la barre de défilement, et le rayon commun
+ * des contrôles.
  *
  *   pnpm build && pnpm render:check
  *
@@ -76,6 +77,16 @@ async function expectLine(page: Page, expect: Expect, name: string, line: Box, d
   expect(difference >= VISIBLE, `${name} ne se détache pas du fond (écart de ${difference} sur 255)`)
 }
 
+/** Tous les contrôles ont le rayon de base, `--radius` : ils ne jurent pas côte à côte. */
+async function expectRadius(page: Page, expect: Expect, selector: string, corner: "top-left" | "top-right" = "top-left") {
+  const found = await page.locator(`main ${selector}`).evaluateAll((elements, corner) => {
+    const base = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--radius")) * 16
+    return elements.map((element) => ({ base, radius: parseFloat(getComputedStyle(element).getPropertyValue(`border-${corner}-radius`)) }))
+  }, corner)
+  expect(found.length > 0, `${selector} n'est pas affiché`)
+  for (const { base, radius } of found) expect(Math.abs(radius - base) < 0.1, `${selector} a un rayon de ${radius} px, ${base} px attendus`)
+}
+
 /** La page est affichée, polices chargées et fondu d'entrée fini : dix images de suite sans animation. */
 async function settled(page: Page) {
   await page.locator("main h1").first().waitFor({ timeout: 10_000 })
@@ -107,6 +118,18 @@ const separator = (orientation: string, slot = "separator") => `[data-slot="${sl
 
 /** Les pages contrôlées, par identifiant de composant (`src/pages/components/index.tsx`). */
 const checks: Record<string, (page: Page, expect: Expect) => Promise<void>> = {
+  async button(page, expect) {
+    await expectRadius(page, expect, '[data-slot="button"]')
+  },
+
+  async input(page, expect) {
+    await expectRadius(page, expect, '[data-slot="input"]')
+  },
+
+  async select(page, expect) {
+    await expectRadius(page, expect, '[data-slot="select-trigger"]')
+  },
+
   async separator(page, expect) {
     await expectLine(page, expect, "le séparateur horizontal", await boxOf(page, separator("horizontal")), "horizontal", 1)
     await expectLine(page, expect, "le séparateur vertical", await boxOf(page, separator("vertical")), "vertical", 1)
@@ -114,6 +137,7 @@ const checks: Record<string, (page: Page, expect: Expect) => Promise<void>> = {
 
   async tabs(page, expect) {
     const list = await boxOf(page, '[data-slot="tabs-list"][data-variant="default"]')
+    await expectRadius(page, expect, '[data-slot="tabs-list"][data-variant="default"]')
     const content = await boxOf(page, '[data-slot="tabs-content"]')
     expect(content.y >= list.y + list.height, "le contenu des onglets n'est pas sous leur liste")
 
@@ -131,6 +155,8 @@ const checks: Record<string, (page: Page, expect: Expect) => Promise<void>> = {
 
   async "button-group"(page, expect) {
     const line = await boxOf(page, separator("vertical", "button-group-separator"))
+    await expectRadius(page, expect, '[data-slot="button-group"] > :first-child')
+    await expectRadius(page, expect, '[data-slot="button-group"] > :last-child', "top-right")
     // À 4 px : juste à côté, le bouton voisin a sa propre bordure.
     await expectLine(page, expect, "le séparateur du groupe de boutons", line, "vertical", 1, 4)
   },

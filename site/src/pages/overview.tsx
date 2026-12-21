@@ -24,7 +24,7 @@ const typeScale = [
   { size: "36", weight: "Semibold", className: "font-heading text-4xl font-semibold tracking-tight", sample: "Système visuel" },
   { size: "20", weight: "Regular", className: "text-xl", sample: "Une famille de produits" },
   { size: "14", weight: "Regular", className: "text-sm", sample: "Texte courant, pour tout ce qui se lit." },
-  { size: "12", weight: "Regular", className: "text-xs text-muted-foreground", sample: "Légende en gris pierre" },
+  { size: "12", weight: "Regular", className: "text-xs text-muted-foreground", sample: "Légende en gris bleuté" },
 ]
 
 const shapes = [
