@@ -41,7 +41,7 @@ les chemins permis sont dans `site/scripts/check-legacy-brand.ts`.
 La DA est celle du portfolio de l'agence (<https://hermez.dev>), reprise de `site/src/styles.css`, seule source des tokens :
 
 - **Logo Hermez** : le h et son point en carré arrondi bordé d'orange (variante 4D « contour »), « hermez » en Outfit 700
-- **Thème « Orbite »** : des neutres froids bleutés, sombre par défaut. En sombre : fond `#05070d` (nuit) en léger dégradé, cartes `#0b1020` translucides, surfaces en retrait `#141b30`, bordures `#c8d7ff1f` (blanc bleuté à 12 %), contour des champs `#252e4b`. En clair, un second jeu de tokens, que le bouton clair/sombre du site active : fond `#f5f7fb`, cartes `#ffffff`, surfaces en retrait `#eceff6`, bordures `#dde2ee`. Barres de défilement fines, de la couleur des bordures, sur une piste transparente, dans les deux thèmes
+- **Thème « Orbite »** : des neutres froids bleutés, sombre par défaut (sauf opoil.app, en clair par défaut depuis le 23/12/2026, voir « Sombre par défaut »). En sombre : fond `#05070d` (nuit) en léger dégradé, cartes `#0b1020` translucides, surfaces en retrait `#141b30`, bordures `#c8d7ff1f` (blanc bleuté à 12 %), contour des champs `#252e4b`. En clair, un second jeu de tokens, que le bouton clair/sombre du site active : fond `#f5f7fb`, cartes `#ffffff`, surfaces en retrait `#eceff6`, bordures `#dde2ee`. Barres de défilement fines, de la couleur des bordures, sur une piste transparente, dans les deux thèmes
 - **Orange Hermez** : `#e8611a` (logo et glyphes), `#f2803f` sur fond sombre (logo et actions), `#c2410c` sous un texte blanc en clair, `#ea6a1f` (anneau de focus en clair)
 - **Textes** : `#0b1020` et `#4a5370` (secondaire) en clair, `#e8ecf8` et `#8b93b0` en sombre ; encre du logo `#18181b`. Un texte a au moins 4,5 de contraste sur son fond
 - **Polices** : Space Grotesk pour les titres (600 sur le site, 700, sa graisse maximale, pour les noms des visuels ; Fontsource), Outfit 700 pour le logotype Hermez seul. Bricolage Grotesque, l'ancienne police des titres, est abandonnée : c'est la police par défaut des sites générés. Le texte courant prend la police du système sur le site ; les visuels, eux, composent le sous-titre en Space Grotesk 500 pour que le rendu ne dépende pas de la machine
@@ -159,6 +159,10 @@ premier rendu, dans le HTML (`<html class="dark">`) ou par un script inline dans
 Les couleurs sont celles du bloc `.dark` du thème `hermez`, à ne pas réinventer.
 Un site qui veut rester en clair ne pose simplement pas la classe : rien dans le
 registry ne l'en empêche.
+
+Exception : opoil.app est **en clair par défaut** (décision du 23/12/2026), le
+sombre y reste un choix du visiteur. Un alignement sur la règle ne doit pas le
+remettre en sombre, comme son bleu pétrole ne doit pas devenir orange.
 
 ### Items
 
