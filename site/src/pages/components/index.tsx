@@ -88,7 +88,7 @@ const pages: ComponentPage[] = [
     name: "Bouton",
     icon: MousePointerClick,
     file: "button",
-    intro: "L'action. Le même rayon à toutes les tailles, celui de tous les contrôles, et une variante qui dit le poids : pleine pour l'action principale, discrète pour le reste.",
+    intro: "L'action. Le même rayon à toutes les tailles, celui de tous les contrôles, et une variante qui dit le poids : l'orange pour l'action principale, plein en clair et teinté en sombre, discrète pour le reste.",
     demos: [
       {
         label: "Variantes",
