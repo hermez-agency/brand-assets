@@ -8,9 +8,10 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        // En sombre, l'action principale est teintée (voile, texte et liseré orange), de la même famille que « destructive ».
+        // En sombre, l'action principale est teintée, de la même famille que « destructive », mais plus dense
+        // (voile à 45 %, liseré plein, texte clair) pour rester la plus voyante de la rangée.
         default:
-          "bg-primary text-primary-foreground hover:bg-primary/80 dark:border-primary/40 dark:bg-primary/15 dark:text-primary dark:hover:bg-primary/25",
+          "bg-primary text-primary-foreground hover:bg-primary/80 dark:border-primary dark:bg-primary/45 dark:text-[color-mix(in_oklab,var(--primary)_25%,white)] dark:hover:bg-primary/55",
         outline:
           "border-border bg-background hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:bg-transparent dark:hover:bg-input/30",
         secondary:
