@@ -87,6 +87,19 @@
       ]
     },
     {
+      "name": "hermez-sync",
+      "type": "registry:file",
+      "title": "brand-sync",
+      "description": "L'outil de synchronisation des produits : sync installe ou met à jour les items choisis et note la révision reprise, check signale les copies modifiées. Node seul, sans dépendance.",
+      "files": [
+        {
+          "path": "scripts/brand-sync.mjs",
+          "type": "registry:file",
+          "target": "~/scripts/brand-sync.mjs"
+        }
+      ]
+    },
+    {
       "name": "cn",
       "type": "registry:ui",
       "title": "cn",

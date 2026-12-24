@@ -33,6 +33,9 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
+      # brand-sync, l'outil que les produits reprennent du registry.
+      - run: pnpm run sync:test
+
       - run: pnpm run build
 
       # Le Chrome de l'image ubuntu-latest : rien à télécharger.

@@ -109,8 +109,11 @@ redéfinir. Il est publié avec le site sur GitHub Pages :
 
 ### L'ajouter dans un projet
 
-Prérequis : un projet shadcn sur Tailwind CSS v4 (`npx shadcn@latest init`, de
-préférence avec la base `base` et le preset `luma`, ceux des composants).
+Prérequis : un projet shadcn sur Tailwind CSS v4, avec la base `base` et le preset
+`luma` (`npx shadcn@latest init`).
+
+**Les composants reposent sur [Base UI](https://base-ui.com) (`@base-ui/react`), pas
+sur Radix** : tous les produits Hermez l'utilisent (décision du 24/12/2026).
 
 1. Installer le style, qui tire le thème, les polices et l'utilitaire `cn` :
 
@@ -137,6 +140,115 @@ Pour installer par nom, déclarer le registry une fois dans `components.json` :
 ```bash
 npx shadcn@latest add @hermez/hermez @hermez/button @hermez/dialog @hermez/hermez-logo
 ```
+
+### Garder un produit synchronisé
+
+`brand-sync` installe et met à jour les items choisis par un projet, note la révision
+de Brand Assets reprise et signale les copies qui ont dérivé. C'est un fichier Node
+(20 ou plus) sans dépendance, pour npm comme pour pnpm, distribué par le registry.
+
+#### Installer
+
+1. Récupérer l'outil, à la racine du projet (là où est `components.json`) :
+
+   ```bash
+   npx shadcn@latest add https://hermez.dev/brand-assets/r/hermez-sync.json
+   # ou : pnpm dlx shadcn@latest add https://hermez.dev/brand-assets/r/hermez-sync.json
+   ```
+
+2. Écrire `brand-assets.json` à côté :
+
+   ```json
+   { "items": ["hermez", "button", "dialog", "hermez-sync"] }
+   ```
+
+   Garder `hermez-sync` dans la liste : l'outil se met à jour avec le reste.
+
+3. Synchroniser, puis versionner `brand-assets.json`, `brand-assets.lock.json` et
+   les fichiers écrits :
+
+   ```bash
+   node scripts/brand-sync.mjs sync
+   ```
+
+4. Importer le style, une fois, après Tailwind dans la feuille de `components.json`
+   (`@import "./hermez.css";`), et installer les paquets que `sync` dit manquants.
+
+Les fichiers vont là où `components.json` et les alias de `tsconfig.json` les
+placent. Le style (tokens, polices, règles de base) est écrit à part, dans
+`hermez.css` à côté de la feuille du projet : ce qui est propre au produit reste
+dans sa feuille.
+
+#### Mettre à jour
+
+```bash
+node scripts/brand-sync.mjs sync
+git diff
+```
+
+`sync` s'arrête si un fichier repris a été modifié depuis la dernière fois, et le
+nomme : déclarer l'écart, ou relancer avec `--force` pour revenir à Brand Assets. À
+la première synchronisation, un fichier qui existe déjà est remplacé, et `sync` le
+liste.
+
+#### Vérifier en CI
+
+```bash
+node scripts/brand-sync.mjs check
+```
+
+`check` compare les fichiers locaux à la révision du verrou et échoue en nommant
+ceux qui ont dérivé, ou les items ajoutés à la liste sans être synchronisés. Une
+nouvelle version de Brand Assets est **annoncée** (une notice sur GitHub Actions)
+mais ne fait pas échouer : un registry injoignable non plus. La commande n'a besoin
+ni des dépendances du projet ni d'un jeton :
+
+```yaml
+- uses: actions/setup-node@v4
+  with:
+    node-version: 22
+- run: node scripts/brand-sync.mjs check
+```
+
+#### Déclarer un écart
+
+Un produit qui s'écarte à dessein le dit dans `brand-assets.json`, avec la raison
+(obligatoire). `sync` préserve ces écarts, `check` les rappelle sans échouer. Opoil,
+par exemple :
+
+```json
+{
+  "items": ["hermez", "button", "hermez-sync"],
+  "overrides": [
+    { "tokens": ["--primary", "--ring"], "reason": "Opoil garde son bleu pétrole" },
+    { "file": "src/ui/button.tsx", "reason": "Variante propre au produit" },
+    { "reason": "En clair par défaut (décision du 23/12/2026)" }
+  ]
+}
+```
+
+- `tokens` : ces variables gardent la valeur du projet, dans toutes les feuilles
+  reprises (ou la seule `file`, si elle est donnée). La changer dans `hermez.css` :
+  `sync` la conserve ;
+- `file` : le fichier entier est au projet, `sync` ne le remplace plus ;
+- `reason` seule : un écart que l'outil ne voit pas, noté pour mémoire.
+
+#### Réglages facultatifs
+
+Pour une bibliothèque ou un site de documentation, qui ne rangent pas tout au même
+endroit (React Data Form, React Resource View) :
+
+| Clé | Rôle |
+| --- | --- |
+| `style` | Où écrire le style, ex. `docs/src/hermez.css` |
+| `paths` | Recopier un fichier ou un dossier ailleurs : `{ "public/hermez": "docs/public/hermez" }`, ou un tableau pour plusieurs destinations. La clé est le chemin où le registry l'aurait mis ; le style se règle par `style` |
+| `tokens` | Feuilles du projet dont les variables déjà déclarées dans `:root` et `.dark` prennent les valeurs de Brand Assets, sans en ajouter : `["src/styles.css"]`. Demande l'item `hermez` |
+| `visuals` | Favicons et cartes de `projects/` à la même révision : `{ "project": "react-data-form", "files": ["icon.svg", "favicon-32.png"], "to": "docs/public" }` |
+| `format` | Commande de formatage lancée sur le code écrit, ex. `"prettier --write"`, avant de prendre les empreintes |
+
+Un formateur lancé sur tout le projet doit donner le même résultat que `format`,
+sinon `check` voit une dérive. `BRAND_ASSETS_REGISTRY` remplace l'adresse du
+registry, pour essayer une version construite en local.
 
 ### Sombre par défaut
 
@@ -169,6 +281,7 @@ remettre en sombre, comme son bleu pétrole ne doit pas devenir orange.
 | Item | Type | Contenu |
 | --- | --- | --- |
 | `hermez` | `registry:style` | Le thème, Space Grotesk et Outfit (Fontsource), les règles de base (corps, titres, barres de défilement), les variantes `data-horizontal:` et `data-vertical:` des composants, l'apparence du gabarit d'administration et, en sombre, le fond de nuit et le verre des cartes |
+| `hermez-sync` | `registry:file` | L'outil `brand-sync` (`scripts/brand-sync.mjs`), voir « Garder un produit synchronisé » |
 | `hermez-theme` | `registry:theme` | Les tokens : couleurs, palette de données, couleurs du logo, typographie, rayons, ombres, mouvement |
 | `hermez-sky` | `registry:file` | Le ciel « Orbite », à la demande : quatre halos ronds discrets (violet, rose, sarcelle, braise orange) sur le fond de nuit, en sombre, que le défilement déplace en parallaxe sur deux plans, sans script. Une feuille (`src/styles/hermez-sky.css`) à importer après le style ; pour une vitrine ou une doc, pas pour une application de travail |
 | `hermez-logo` | `registry:component` | `HermezMark` (le symbole en React) et les SVG du logo dans `public/hermez/` |
@@ -185,3 +298,7 @@ tokens et les règles de base dans `site/src/styles.css` et les polices dans
 composant de `site/src/ui` s'ajoute à `registry.json` avec ses dépendances.
 `REGISTRY_URL=http://localhost:5199/r/ pnpm registry:build` construit un registry
 qui pointe vers un serveur local, pour l'essayer avant de le publier.
+
+La construction écrit aussi `r/revision.json`, le commit publié, que `brand-sync`
+note dans les produits. L'outil est `site/scripts/brand-sync.mjs`, testé par
+`pnpm sync:test`.
