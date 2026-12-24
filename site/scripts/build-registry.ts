@@ -9,10 +9,12 @@
  * - les règles de base et les polices du style (`registry:style`), relues dans
  *   `src/styles.css` et `src/fonts.ts` ;
  * - la version de chaque dépendance npm, celle de `package.json` ;
- * - l'adresse complète des dépendances internes (`button` → `<registry>/button.json`).
+ * - l'adresse complète des dépendances internes (`button` → `<registry>/button.json`) ;
+ * - `revision.json`, le commit construit, que `brand-sync` note dans les produits.
  *
  * `REGISTRY_URL` remplace l'adresse publiée, pour essayer le registry en local.
  */
+import { execFileSync } from "node:child_process"
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs"
 import { registryItemSchema, registrySchema } from "shadcn/schema"
 
@@ -124,4 +126,6 @@ for (const item of registry.items) {
 }
 
 writeFileSync(new URL("public/r/registry.json", root), JSON.stringify(registry, null, 2) + "\n")
+const revision = process.env.GITHUB_SHA ?? execFileSync("git", ["rev-parse", "HEAD"], { cwd: root, encoding: "utf8" }).trim()
+writeFileSync(new URL("public/r/revision.json", root), JSON.stringify({ revision }) + "\n")
 console.log(`Registry : ${registry.items.length} items dans public/r/ (${base})`)

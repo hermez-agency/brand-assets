@@ -16,9 +16,10 @@ Rien à exécuter à la racine. Dans `site/` :
 - `pnpm typecheck`
 - `pnpm build` : sortie dans `site/dist` ; `SITE_BASE=/brand-assets/` pour le préfixe de GitHub Pages
 - `pnpm render:check` : contrôle du rendu des composants dans Chrome, sur le site construit (donc après `pnpm build`)
+- `pnpm sync:test` : les tests de `brand-sync` (`scripts/brand-sync.test.mjs`, registry local et vraie CLI shadcn), lancés par la CI
 - `pnpm registry:build` : le registry shadcn dans `site/public/r` (lancé par `pnpm build`, non versionné)
 
-Il n'y a ni test unitaire ni lint. La CI lance `pnpm render:check` à chaque pull request et à chaque push sur `main` (`.github/workflows/render-check.yml`).
+Il n'y a ni lint ni autre test que ceux de `brand-sync`. La CI lance `pnpm render:check` à chaque pull request et à chaque push sur `main` (`.github/workflows/render-check.yml`).
 
 ## Site (`site/`)
 
@@ -35,6 +36,7 @@ Il n'y a ni test unitaire ni lint. La CI lance `pnpm render:check` à chaque pul
 - Routage en mode `query` (`?view=…`) : GitHub Pages n'a pas de serveur pour les chemins profonds. Une adresse que le site n'a pas (ressource ou action inconnue) mène à la page introuvable (`src/lib/route.ts`, `src/pages/not-found.tsx`), hors du menu : sans elle, Resource View lève une erreur et l'écran reste vide.
 - Kit de chat IA : `src/ui/chat-*.tsx`, présentationnel, aux types de messages TanStack AI (`chat-types.ts`), sans dépendance au paquet ; page de démo `src/pages/components/chat.tsx` (données fictives, tous les états) ; un item `registry.json` par fichier, plus `chat` qui les regroupe.
 - Registry shadcn : `registry.json` déclare les items, `scripts/build-registry.ts` les construit. Les tokens (`registry:theme`) et les règles de base (`registry:style`) sont relus dans `styles.css` et `fonts.ts`, jamais recopiés dans `registry.json`. Un composant ajouté à `src/ui` s'ajoute aussi à `registry.json`.
+- `brand-sync` (`scripts/brand-sync.mjs`, item `hermez-sync`) : l'outil par lequel les produits reprennent le registry et vérifient leurs copies ; il remplace leurs scripts `sync-brand-assets.mjs`. Un seul fichier, sans dépendance, car il est recopié tel quel dans chaque produit. Les composants reposent sur Base UI, pas Radix (décision du 24/12/2026).
 - Communication abstraite : une agence digitale avec plusieurs produits, sans mettre un nom de personne en avant.
 
 ## Illustrations d'articles
