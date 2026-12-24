@@ -8,6 +8,7 @@
     "registry:build": "node scripts/build-registry.ts",
     "tokens:build": "node scripts/build-tokens.ts",
     "sync:test": "node --test scripts/brand-sync.test.mjs",
+    "chat:test": "node --test scripts/chat-markdown.test.mjs",
     "brand:check": "node scripts/check-legacy-brand.ts",
     "render:check": "node scripts/check-render.ts",
     "visuals:build": "node scripts/build-visuals.ts",

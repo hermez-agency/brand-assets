@@ -483,7 +483,7 @@
       "name": "chat-markdown",
       "type": "registry:ui",
       "title": "Chat IA : Markdown",
-      "description": "Le rendu Markdown des messages et les blocs de code avec bouton Copier.",
+      "description": "Le rendu Markdown des messages (dont les tableaux) et les blocs de code avec bouton Copier.",
       "dependencies": [
         "lucide-react"
       ],

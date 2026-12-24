@@ -84,6 +84,14 @@ console.log(open.length)
 
 > Les identifiants viennent de [l'outil de suivi](https://hermez.dev).`
 
+const tableAnswer = `Voici les **capitales** demandées :
+
+| Pays | Capitale | Habitants | Indicatif | Fuseau | Domaine |
+|:---|:---:|---:|---|---|---|
+| Italie | **Rome** | 2 750 000 | \`+39\` | Europe/Rome | [.it](https://www.nic.it) |
+| Japon | **Tokyo** | 14 000 000 | \`+81\` | Asia/Tokyo | .jp |
+| Nouvelle-Zélande | **Wellington** | 215 000 | \`+64\` | Pacific/Auckland | .nz \\| .kiwi |`
+
 const conversation: ChatMessageData[] = [
   { id: "m1", role: "user", parts: [{ type: "text", content: "Quels sont les tickets ouverts ?" }] },
   {
@@ -274,6 +282,10 @@ const demos: { label: string; node: ReactNode }[] = [
         <ChatCodeBlock language="bash" code="pnpm install && pnpm build" />
       </div>
     ),
+  },
+  {
+    label: "Markdown : tableau, avec alignements, qui défile dans son cadre s'il est large",
+    node: <ChatMarkdown>{tableAnswer}</ChatMarkdown>,
   },
   {
     label: "Messages : utilisateur et assistant",

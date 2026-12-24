@@ -118,6 +118,19 @@ const separator = (orientation: string, slot = "separator") => `[data-slot="${sl
 
 /** Les pages contrôlées, par identifiant de composant (`src/pages/components/index.tsx`). */
 const checks: Record<string, (page: Page, expect: Expect) => Promise<void>> = {
+  async chat(page, expect) {
+    // Le tableau large défile dans son cadre, sans élargir la page.
+    const { scrolls, inside } = await page.locator('main [data-slot="chat-table"]').first().evaluate((frame) => {
+      const box = frame.getBoundingClientRect()
+      return {
+        scrolls: frame.scrollWidth > frame.clientWidth,
+        inside: box.right <= document.documentElement.clientWidth && document.documentElement.scrollWidth <= document.documentElement.clientWidth,
+      }
+    })
+    expect(inside, "le tableau du chat élargit la page")
+    if (page.viewportSize()!.width < 500) expect(scrolls, "le tableau large du chat ne défile pas dans son cadre")
+  },
+
   async button(page, expect) {
     await expectRadius(page, expect, '[data-slot="button"]')
   },
