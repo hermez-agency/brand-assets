@@ -240,7 +240,7 @@ endroit (React Data Form, React Resource View) :
 
 | Clé | Rôle |
 | --- | --- |
-| `style` | Où écrire le style, ex. `docs/src/hermez.css` |
+| `style` | Où écrire le style, un chemin ou un tableau pour plusieurs sites : `["docs/src/hermez.css", "website/src/styles/hermez.css"]` |
 | `paths` | Recopier un fichier ou un dossier ailleurs : `{ "public/hermez": "docs/public/hermez" }`, ou un tableau pour plusieurs destinations. La clé est le chemin où le registry l'aurait mis ; le style se règle par `style` |
 | `tokens` | Feuilles du projet dont les variables déjà déclarées dans `:root` et `.dark` prennent les valeurs de Brand Assets, sans en ajouter : `["src/styles.css"]`. Demande l'item `hermez` |
 | `visuals` | Favicons et cartes de `projects/` à la même révision : `{ "project": "react-data-form", "files": ["icon.svg", "favicon-32.png"], "to": "docs/public" }` |

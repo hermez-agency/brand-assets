@@ -201,6 +201,18 @@ test("registry injoignable : check reste vert", async () => {
   assert.match(result.out, /injoignable/)
 })
 
+test("style écrit à plusieurs endroits, chacun vérifié", async () => {
+  configure({ style: ["docs/src/hermez.css", "website/src/styles/hermez.css"] })
+  await sync()
+  assert.equal(read("docs/src/hermez.css"), read("website/src/styles/hermez.css"))
+
+  edit("website/src/styles/hermez.css", "#f2803f", "#000000")
+  const result = await run("check")
+  assert.equal(result.code, 1, result.out)
+  assert.match(result.out, /website\/src\/styles\/hermez\.css : \.dark --primary/)
+  assert.doesNotMatch(result.out, /docs\/src\/hermez\.css/)
+})
+
 test("tokens d'une feuille du produit, et fichiers recopiés ailleurs", async () => {
   write("lib/styles.css", "@layer base {\n  :root {\n    --primary: black;\n    --own: red;\n  }\n}\n")
   configure({ tokens: ["lib/styles.css"], paths: { "app/ui": ["docs/ui", "site/ui"] } })

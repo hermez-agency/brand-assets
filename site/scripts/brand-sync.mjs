@@ -74,14 +74,19 @@ async function sync(force) {
 
   const { revision } = await getJson(registry.replace("{name}", "revision"))
   const items = await resolveItems(registry, config.items)
-  const stylePath = posix(config.style ?? join(dirname(components.tailwind?.css || "src/styles.css"), "hermez.css"))
+  // `style` : une destination, ou plusieurs quand le projet a plusieurs sites.
+  const stylePaths = [config.style ?? join(dirname(components.tailwind?.css || "src/styles.css"), "hermez.css")]
+    .flat()
+    .map(posix)
 
   // Tout est préparé en mémoire avant d'écrire quoi que ce soit dans le projet.
   const incoming = install(config, components, registry)
   const outputs = new Map()
   for (const [path, content] of incoming) {
-    if (path === STYLE) outputs.set(stylePath, Buffer.from(header(revision, config.items) + content))
-    else for (const target of targetsOf(config, path)) outputs.set(target, content)
+    if (path === STYLE) {
+      const style = Buffer.from(header(revision, config.items) + content)
+      for (const target of stylePaths) outputs.set(target, style)
+    } else for (const target of targetsOf(config, path)) outputs.set(target, content)
   }
   for (const file of config.visuals?.files ?? []) {
     const url = `${RAW}/${revision}/projects/${config.visuals.project}/${file}`
@@ -141,7 +146,7 @@ async function sync(force) {
   if (kept.length > 0) console.log(`Gardés tels quels (écarts déclarés) :\n${list(kept)}`)
   const gone = Object.keys(lock?.files ?? {}).filter((path) => !(path in next.files))
   if (gone.length > 0) console.log(`Plus fournis par Brand Assets, à supprimer s'ils ne servent plus :\n${list(gone)}`)
-  report(components, stylePath, !config.style && outputs.has(stylePath), items)
+  report(components, stylePaths[0], !config.style && outputs.has(stylePaths[0]), items)
 }
 
 /** Lance la CLI shadcn dans un projet jetable ; rend les fichiers qu'elle a écrits. */
