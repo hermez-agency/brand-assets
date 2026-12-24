@@ -36,6 +36,9 @@ jobs:
       # brand-sync, l'outil que les produits reprennent du registry.
       - run: pnpm run sync:test
 
+      # Le rendu Markdown du kit de chat.
+      - run: pnpm run chat:test
+
       - run: pnpm run build
 
       # Le Chrome de l'image ubuntu-latest : rien à télécharger.

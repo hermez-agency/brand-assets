@@ -17,9 +17,10 @@ Rien à exécuter à la racine. Dans `site/` :
 - `pnpm build` : sortie dans `site/dist` ; `SITE_BASE=/brand-assets/` pour le préfixe de GitHub Pages
 - `pnpm render:check` : contrôle du rendu des composants dans Chrome, sur le site construit (donc après `pnpm build`)
 - `pnpm sync:test` : les tests de `brand-sync` (`scripts/brand-sync.test.mjs`, registry local et vraie CLI shadcn), lancés par la CI
+- `pnpm chat:test` : les tests du rendu Markdown du kit de chat (`scripts/chat-markdown.test.mjs`), lancés par la CI
 - `pnpm registry:build` : le registry shadcn dans `site/public/r` (lancé par `pnpm build`, non versionné)
 
-Il n'y a ni lint ni autre test que ceux de `brand-sync`. La CI lance `pnpm render:check` à chaque pull request et à chaque push sur `main` (`.github/workflows/render-check.yml`).
+Il n'y a ni lint ni autre test que ceux de `brand-sync` et du Markdown du chat. La CI lance `pnpm render:check` à chaque pull request et à chaque push sur `main` (`.github/workflows/render-check.yml`).
 
 ## Site (`site/`)
 
